@@ -82,6 +82,9 @@ const L = {
     health: 'Health',
     money: 'Money',
     words: 'Words',
+    school: 'School',
+    utilities: 'Utilities',
+    creator: 'Creator',
     about: 'About',
     privacy: 'Privacy',
     contact: 'Contact',
@@ -89,7 +92,7 @@ const L = {
     navLabel: 'Main',
     menu: 'Menu',
     close: 'Close',
-    anchors: { dates: 'dates', health: 'health', money: 'money', words: 'words' },
+    anchors: { dates: 'dates', health: 'health', money: 'money', words: 'words', school: 'school', utilities: 'utilities', creator: 'creator' },
   },
   es: {
     home: '/es/',
@@ -97,6 +100,9 @@ const L = {
     health: 'Salud',
     money: 'Dinero',
     words: 'Palabras',
+    school: 'Escuela',
+    utilities: 'Utilidades',
+    creator: 'Creadores',
     about: 'Acerca de',
     privacy: 'Privacidad',
     contact: 'Contacto',
@@ -104,7 +110,7 @@ const L = {
     navLabel: 'Principal',
     menu: 'Menú',
     close: 'Cerrar',
-    anchors: { dates: 'fechas', health: 'salud', money: 'dinero', words: 'palabras' },
+    anchors: { dates: 'fechas', health: 'salud', money: 'dinero', words: 'palabras', school: 'escuela', utilities: 'utilidades', creator: 'creadores' },
   },
   fr: {
     home: '/fr/',
@@ -112,6 +118,9 @@ const L = {
     health: 'Santé',
     money: 'Argent',
     words: 'Mots',
+    school: 'École',
+    utilities: 'Utilitaires',
+    creator: 'Créateurs',
     about: 'À propos',
     privacy: 'Confidentialité',
     contact: 'Contact',
@@ -119,7 +128,7 @@ const L = {
     navLabel: 'Principal',
     menu: 'Menu',
     close: 'Fermer',
-    anchors: { dates: 'dates', health: 'sante', money: 'argent', words: 'mots' },
+    anchors: { dates: 'dates', health: 'sante', money: 'argent', words: 'mots', school: 'ecole', utilities: 'outils', creator: 'createurs' },
   },
 }[lang] ?? {
   home: '/',
@@ -127,6 +136,9 @@ const L = {
   health: 'Health',
   money: 'Money',
   words: 'Words',
+  school: 'School',
+  utilities: 'Utilities',
+  creator: 'Creator',
   about: 'About',
   privacy: 'Privacy',
   contact: 'Contact',
@@ -134,7 +146,7 @@ const L = {
   navLabel: 'Main',
   menu: 'Menu',
   close: 'Close',
-  anchors: { dates: 'dates', health: 'health', money: 'money', words: 'words' },
+  anchors: { dates: 'dates', health: 'health', money: 'money', words: 'words', school: 'school', utilities: 'utilities', creator: 'creator' },
 };
 ---
 
@@ -191,9 +203,12 @@ const L = {
           </div>
           <nav aria-label={L.navLabel}>
             <a href={L.home + '#' + L.anchors.dates}>{L.dates}</a>
+            <a href={L.home + '#' + L.anchors.words}>{L.words}</a>
             <a href={L.home + '#' + L.anchors.health}>{L.health}</a>
             <a href={L.home + '#' + L.anchors.money}>{L.money}</a>
-            <a href={L.home + '#' + L.anchors.words}>{L.words}</a>
+            <a href={L.home + '#' + L.anchors.school}>{L.school}</a>
+            <a href={L.home + '#' + L.anchors.utilities}>{L.utilities}</a>
+            <a href={L.home + '#' + L.anchors.creator}>{L.creator}</a>
             <a href={L.home + (lang === 'en' ? 'about/' : lang === 'es' ? 'acerca-de/' : 'a-propos/')}>{L.about}</a>
           </nav>
           <div class="lang-switch">

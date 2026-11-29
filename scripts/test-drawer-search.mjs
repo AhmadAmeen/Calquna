@@ -42,7 +42,7 @@ s = await page.evaluate(() => {
 });
 check('mobile: drawer slides in on tap', s.drawerOnscreen);
 check('mobile: aria-expanded=true', s.expanded === 'true');
-check('mobile: drawer has 5 nav links', s.links.length === 5, s.links.join(','));
+check('mobile: drawer has 8 nav links', s.links.length === 8, s.links.join(','));
 check('mobile: language select inside drawer', s.langVisible);
 await page.screenshot({ path: 'shots/drawer-open-mobile.png' });
 
