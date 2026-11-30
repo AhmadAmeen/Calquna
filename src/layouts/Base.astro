@@ -12,9 +12,13 @@ interface Props {
   // Pages with no translated version yet (guides launch EN first): emit only
   // the English hreflang and x-default, never a wrong-language link.
   singleLang?: boolean;
+  // Breadcrumb parent for non-tool pages (guides): e.g. Guides → /#guides.
+  crumbParent?: string;
+  crumbParentHref?: string;
+  crumbCurrent?: string;
 }
 
-const { title, description, lang = 'en', altEn, altEs, altFr, singleLang = false } = Astro.props;
+const { title, description, lang = 'en', altEn, altEs, altFr, singleLang = false, crumbParent, crumbParentHref, crumbCurrent } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const site = Astro.site;
 
@@ -66,11 +70,38 @@ const catLabel = tool ? (CAT_LABELS[lang] ?? CAT_LABELS.en)[tool.cat] : '';
 const catHref = tool ? (lang === 'en' ? '/' : `/${lang}/`) + '#' + (CAT_ANCHORS[lang] ?? CAT_ANCHORS.en)[tool.cat] : '';
 const homeHref = lang === 'en' ? '/' : `/${lang}/`;
 const contactHref = homeHref + (lang === 'en' ? 'contact/' : lang === 'es' ? 'contacto/' : 'contact/');
-const related = tool
-  ? TOOLS.filter((t) => t.lang === lang && t.path !== tool.path)
-      .sort((a, b) => (b.cat === tool.cat ? 1 : 0) - (a.cat === tool.cat ? 1 : 0))
-      .slice(0, 4)
-  : [];
+// Related tools, by topic, not by catalogue order. Each cluster is the set of
+// tools that answer the same kind of question (dates and due dates together,
+// money tools together, creator tools together). A tool with no cluster-mates
+// shows no related list rather than unrelated tools padding the row.
+const CLUSTERS: string[][] = [
+  ['/age-calculator/', '/days-between-dates/', '/due-date-calculator/'],
+  ['/bmi-calculator/', '/sleep-calculator/'],
+  ['/compound-interest-calculator/', '/salary-to-hourly-calculator/', '/percentage-calculator/'],
+  ['/password-generator/', '/qr-code-generator/'],
+  ['/youtube-money-calculator/', '/tiktok-money-calculator/', '/instagram-unfollowers-checker/'],
+];
+// Guides, keyed by the English tool path they explain (guides launch EN only).
+const GUIDES: Record<string, { path: string; name: string }> = {
+  '/due-date-calculator/': { path: '/guides/how-due-dates-are-calculated/', name: 'How due dates are calculated' },
+  '/bmi-calculator/': { path: '/guides/how-to-calculate-bmi/', name: 'How to calculate BMI by hand' },
+  '/compound-interest-calculator/': { path: '/guides/how-compound-interest-works/', name: 'How compound interest works' },
+};
+const enPath = row[0];
+const cluster = tool ? CLUSTERS.find((c) => c.includes(enPath)) ?? [] : [];
+const relatedPaths = cluster.filter((p) => p !== enPath);
+const related = relatedPaths
+  .map((p) => {
+    const r = PATHS.find((x) => x[0] === p);
+    if (!r) return null;
+    const langPath = lang === 'en' ? r[0] : lang === 'es' ? r[1] : r[2];
+    return TOOLS.find((t) => t.path === langPath) ?? null;
+  })
+  .filter((t): t is (typeof TOOLS)[number] => t !== null);
+// Guide links for this tool and its related tools (EN only, guides are EN).
+const guideLinks = lang === 'en' ? [enPath, ...relatedPaths].map((p) => GUIDES[p]).filter(Boolean) : [];
+// Which nav section is current: the tool's category, or About on the about page.
+const currentSection = tool ? tool.cat : ['/about/', '/es/acerca-de/', '/fr/a-propos/'].includes(here) ? 'about' : undefined;
 const urlEn = new URL(row[0], site);
 const urlEs = new URL(row[1], site);
 const urlFr = new URL(row[2], site);
@@ -202,14 +233,14 @@ const L = {
             <button class="menu-close" type="button" data-menuclose aria-label={L.close}>×</button>
           </div>
           <nav aria-label={L.navLabel}>
-            <a href={L.home + '#' + L.anchors.dates}>{L.dates}</a>
-            <a href={L.home + '#' + L.anchors.words}>{L.words}</a>
-            <a href={L.home + '#' + L.anchors.health}>{L.health}</a>
-            <a href={L.home + '#' + L.anchors.money}>{L.money}</a>
-            <a href={L.home + '#' + L.anchors.school}>{L.school}</a>
-            <a href={L.home + '#' + L.anchors.utilities}>{L.utilities}</a>
-            <a href={L.home + '#' + L.anchors.creator}>{L.creator}</a>
-            <a href={L.home + (lang === 'en' ? 'about/' : lang === 'es' ? 'acerca-de/' : 'a-propos/')}>{L.about}</a>
+            <a href={L.home + '#' + L.anchors.dates} aria-current={currentSection === 'dates' ? 'true' : undefined}>{L.dates}</a>
+            <a href={L.home + '#' + L.anchors.words} aria-current={currentSection === 'words' ? 'true' : undefined}>{L.words}</a>
+            <a href={L.home + '#' + L.anchors.health} aria-current={currentSection === 'health' ? 'true' : undefined}>{L.health}</a>
+            <a href={L.home + '#' + L.anchors.money} aria-current={currentSection === 'money' ? 'true' : undefined}>{L.money}</a>
+            <a href={L.home + '#' + L.anchors.school} aria-current={currentSection === 'school' ? 'true' : undefined}>{L.school}</a>
+            <a href={L.home + '#' + L.anchors.utilities} aria-current={currentSection === 'utilities' ? 'true' : undefined}>{L.utilities}</a>
+            <a href={L.home + '#' + L.anchors.creator} aria-current={currentSection === 'creator' ? 'true' : undefined}>{L.creator}</a>
+            <a href={L.home + (lang === 'en' ? 'about/' : lang === 'es' ? 'acerca-de/' : 'a-propos/')} aria-current={currentSection === 'about' ? 'true' : undefined}>{L.about}</a>
           </nav>
           <div class="lang-switch">
             <label class="sr" for="langsel">Language</label>
@@ -262,15 +293,29 @@ const L = {
             <span aria-current="page">{tool.name}</span>
           </nav>
         )}
+        {crumbParent && crumbCurrent && (
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href={homeHref}>{ui.home}</a> <span aria-hidden="true">›</span>
+            <a href={crumbParentHref}>{crumbParent}</a> <span aria-hidden="true">›</span>
+            <span aria-current="page">{crumbCurrent}</span>
+          </nav>
+        )}
         <slot />
         {tool && (
           <section class="related">
-            <h2>{ui.related}</h2>
-            <ul>
-              {related.map((t) => (
-                <li><a href={t.path}>{t.name}</a></li>
-              ))}
-            </ul>
+            {(related.length > 0 || guideLinks.length > 0) && (
+              <>
+                <h2>{ui.related}</h2>
+                <ul>
+                  {related.map((t) => (
+                    <li><a href={t.path}>{t.name}</a></li>
+                  ))}
+                  {guideLinks.map((g) => (
+                    <li><a href={g.path}>Guide: {g.name}</a></li>
+                  ))}
+                </ul>
+              </>
+            )}
             <p class="error-note">{ui.error} <a href={contactHref}>{ui.errorLink}</a>.</p>
           </section>
         )}
@@ -281,6 +326,7 @@ const L = {
         <a href={L.home + (lang === 'en' ? 'about/' : lang === 'es' ? 'acerca-de/' : 'a-propos/')}>{L.about}</a>
         <a href={L.home + (lang === 'en' ? 'privacy/' : lang === 'es' ? 'privacidad/' : 'confidentialite/')}>{L.privacy}</a>
         <a href={L.home + (lang === 'en' ? 'contact/' : lang === 'es' ? 'contacto/' : 'contact/')}>{L.contact}</a>
+        {lang === 'en' && <a href="/#guides">Guides</a>}
         <span class="meta">{L.foot}</span>
       </div>
     </footer>
