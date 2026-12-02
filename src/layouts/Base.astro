@@ -233,14 +233,14 @@ const L = {
             <button class="menu-close" type="button" data-menuclose aria-label={L.close}>×</button>
           </div>
           <nav aria-label={L.navLabel}>
-            <a href={L.home + '#' + L.anchors.dates} aria-current={currentSection === 'dates' ? 'true' : undefined}>{L.dates}</a>
-            <a href={L.home + '#' + L.anchors.words} aria-current={currentSection === 'words' ? 'true' : undefined}>{L.words}</a>
-            <a href={L.home + '#' + L.anchors.health} aria-current={currentSection === 'health' ? 'true' : undefined}>{L.health}</a>
-            <a href={L.home + '#' + L.anchors.money} aria-current={currentSection === 'money' ? 'true' : undefined}>{L.money}</a>
-            <a href={L.home + '#' + L.anchors.school} aria-current={currentSection === 'school' ? 'true' : undefined}>{L.school}</a>
-            <a href={L.home + '#' + L.anchors.utilities} aria-current={currentSection === 'utilities' ? 'true' : undefined}>{L.utilities}</a>
-            <a href={L.home + '#' + L.anchors.creator} aria-current={currentSection === 'creator' ? 'true' : undefined}>{L.creator}</a>
-            <a href={L.home + (lang === 'en' ? 'about/' : lang === 'es' ? 'acerca-de/' : 'a-propos/')} aria-current={currentSection === 'about' ? 'true' : undefined}>{L.about}</a>
+            <a href={L.home + '#' + L.anchors.dates} aria-current={currentSection === 'dates' ? 'page' : undefined}>{L.dates}</a>
+            <a href={L.home + '#' + L.anchors.words} aria-current={currentSection === 'words' ? 'page' : undefined}>{L.words}</a>
+            <a href={L.home + '#' + L.anchors.health} aria-current={currentSection === 'health' ? 'page' : undefined}>{L.health}</a>
+            <a href={L.home + '#' + L.anchors.money} aria-current={currentSection === 'money' ? 'page' : undefined}>{L.money}</a>
+            <a href={L.home + '#' + L.anchors.school} aria-current={currentSection === 'school' ? 'page' : undefined}>{L.school}</a>
+            <a href={L.home + '#' + L.anchors.utilities} aria-current={currentSection === 'utilities' ? 'page' : undefined}>{L.utilities}</a>
+            <a href={L.home + '#' + L.anchors.creator} aria-current={currentSection === 'creator' ? 'page' : undefined}>{L.creator}</a>
+            <a href={L.home + (lang === 'en' ? 'about/' : lang === 'es' ? 'acerca-de/' : 'a-propos/')} aria-current={currentSection === 'about' ? 'page' : undefined}>{L.about}</a>
           </nav>
           <div class="lang-switch">
             <label class="sr" for="langsel">Language</label>
@@ -252,9 +252,30 @@ const L = {
           </div>
         </div>
         <script is:inline>
-          document.querySelector('[data-langsel]').addEventListener('change', function () {
-            window.location.href = this.value;
-          });
+          // The language select used to navigate on every change, so a keyboard
+          // user arrowing through the options to reach Français was whisked away
+          // at Español first. Mouse/touch picks still navigate at once; keyboard
+          // picks wait for an explicit Enter, or for leaving the select.
+          (function () {
+            var sel = document.querySelector('[data-langsel]');
+            if (!sel) return;
+            var pending = null;
+            var fromKeys = false;
+            function go(value) {
+              if (value && value !== window.location.pathname) window.location.href = value;
+            }
+            sel.addEventListener('keydown', function (e) {
+              if (e.key === 'ArrowDown' || e.key === 'ArrowUp') fromKeys = true;
+              else if (e.key === 'Enter' && pending) { e.preventDefault(); go(pending); }
+            });
+            sel.addEventListener('change', function () {
+              if (fromKeys) { pending = sel.value; fromKeys = false; }
+              else go(sel.value);
+            });
+            sel.addEventListener('blur', function () {
+              if (pending) { var v = pending; pending = null; go(v); }
+            });
+          })();
         </script>
         <script is:inline>
           (function () {
@@ -263,22 +284,26 @@ const L = {
             var scrim = document.querySelector('[data-scrim]');
             var closeBtn = document.querySelector('[data-menuclose]');
             if (!head || !btn) return;
-            function setOpen(open) {
+            function setOpen(open, returnFocus) {
               head.classList.toggle('open', open);
               btn.setAttribute('aria-expanded', open ? 'true' : 'false');
               if (scrim) scrim.hidden = !open;
               document.body.classList.toggle('menu-open', open);
+              // Focus goes into the drawer on open and back to Menu on close,
+              // so keyboard users are never stranded behind the open drawer.
+              if (open && closeBtn) closeBtn.focus();
+              else if (!open && returnFocus) btn.focus();
             }
             btn.addEventListener('click', function () {
-              setOpen(!head.classList.contains('open'));
+              setOpen(!head.classList.contains('open'), false);
             });
-            if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
-            if (scrim) scrim.addEventListener('click', function () { setOpen(false); });
+            if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false, true); });
+            if (scrim) scrim.addEventListener('click', function () { setOpen(false, true); });
             head.querySelectorAll('.drawer nav a').forEach(function (a) {
-              a.addEventListener('click', function () { setOpen(false); });
+              a.addEventListener('click', function () { setOpen(false, false); });
             });
             document.addEventListener('keydown', function (e) {
-              if (e.key === 'Escape') setOpen(false);
+              if (e.key === 'Escape') setOpen(false, true);
             });
           })();
         </script>

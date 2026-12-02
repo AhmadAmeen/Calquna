@@ -22,7 +22,10 @@ import Base from '../../layouts/Base.astro';
   </div>
   <div class="toolfilter">
     <label for="toolfilter">Trouver un outil</label>
-    <input id="toolfilter" data-toolfilter type="search" placeholder="Tapez pour filtrer les outils…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="toolsuggest" aria-autocomplete="list">
+    <div class="toolfilter-box">
+      <input id="toolfilter" data-toolfilter type="text" placeholder="Rechercher des outils…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="toolsuggest" aria-autocomplete="list">
+      <button type="button" class="toolfilter-clear" data-clear hidden aria-label="Effacer la recherche">×</button>
+    </div>
     <ul class="suggestions" id="toolsuggest" data-suggestions role="listbox" hidden></ul>
   </div>
   <p>
@@ -174,7 +177,9 @@ import Base from '../../layouts/Base.astro';
     (function () {
       var input = document.querySelector('[data-toolfilter]');
       var list = document.querySelector('[data-suggestions]');
+      var clearBtn = document.querySelector('[data-clear]');
       if (!input || !list) return;
+      var SMALL = window.matchMedia('(max-width: 45rem)');
       var NO_MATCH = 'Aucun outil ne correspond. Essayez un mot plus court.';
       var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
       // The tool list comes from the catalogue tables already on the page, so
@@ -196,12 +201,17 @@ import Base from '../../layouts/Base.astro';
       function close() {
         list.hidden = true;
         input.setAttribute('aria-expanded', 'false');
+        input.removeAttribute('aria-activedescendant');
+        if (clearBtn) clearBtn.hidden = !input.value.trim();
         active = -1;
       }
       function paint() {
         list.querySelectorAll('li').forEach(function (li, i) {
           li.classList.toggle('active', i === active);
+          li.setAttribute('aria-selected', i === active ? 'true' : 'false');
         });
+        if (active >= 0) input.setAttribute('aria-activedescendant', 'suggest-' + active);
+        else input.removeAttribute('aria-activedescendant');
       }
       function render() {
         var q = norm(input.value.trim());
@@ -209,7 +219,9 @@ import Base from '../../layouts/Base.astro';
         matches = [];
         active = -1;
         if (!q) { close(); return; }
-        matches = tools.filter(function (t) { return t.hay.indexOf(q) !== -1; }).slice(0, 8);
+        // No cap: there are only 15 tools, and the list scrolls at 60vh, so
+        // showing every match beats hiding two behind an unexplained cut-off.
+        matches = tools.filter(function (t) { return t.hay.indexOf(q) !== -1; });
         if (!matches.length) {
           var li = document.createElement('li');
           li.className = 'suggest-none';
@@ -218,7 +230,9 @@ import Base from '../../layouts/Base.astro';
         } else {
           matches.forEach(function (t, i) {
             var li = document.createElement('li');
+            li.id = 'suggest-' + i;
             li.setAttribute('role', 'option');
+            li.setAttribute('aria-selected', 'false');
             var a = document.createElement('a');
             a.href = t.href;
             var name = document.createElement('span');
@@ -236,9 +250,25 @@ import Base from '../../layouts/Base.astro';
         }
         list.hidden = false;
         input.setAttribute('aria-expanded', 'true');
+        if (clearBtn) clearBtn.hidden = !input.value.trim();
       }
       input.addEventListener('input', render);
       input.addEventListener('focus', render);
+      // On a phone the input sits low on the page and the results open below
+      // it, where the keyboard can cover them. On small screens, bring the
+      // input to the top of the viewport when it takes focus.
+      input.addEventListener('focus', function () {
+        if (!SMALL.matches) return;
+        var r = input.getBoundingClientRect();
+        if (r.top > window.innerHeight * 0.5) {
+          window.scrollTo({ top: window.scrollY + r.top - 16, behavior: 'smooth' });
+        }
+      });
+      if (clearBtn) clearBtn.addEventListener('click', function () {
+        input.value = '';
+        render();
+        input.focus();
+      });
       input.addEventListener('keydown', function (e) {
         if (list.hidden || !matches.length) return;
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -248,7 +278,10 @@ import Base from '../../layouts/Base.astro';
             : Math.max(active - 1, 0);
           paint();
         } else if (e.key === 'Enter') {
-          var pick = matches[active >= 0 ? active : 0];
+          // Only jump when one suggestion is highlighted, or exactly one
+          // match remains. With several matches and none highlighted, Enter
+          // must not silently pick the first one.
+          var pick = active >= 0 ? matches[active] : (matches.length === 1 ? matches[0] : null);
           if (pick) { e.preventDefault(); window.location.href = pick.href; }
         } else if (e.key === 'Escape') {
           close();

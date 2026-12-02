@@ -126,6 +126,107 @@ s = await page.evaluate(() => ({
 }));
 check('dropdown: nonsense shows a no-match row and no links', s.noneRow && s.links === 0 && s.rows === 15);
 
+// ---------- mobile 390px: Claude day-3 fixes ----------
+// focus scrolls the low search input to the top (keyboard must not cover results)
+await page.goto('http://localhost:8931/', { waitUntil: 'networkidle0', timeout: 30000 });
+await page.tap('[data-toolfilter]');
+await new Promise((r) => setTimeout(r, 900));
+s = await page.evaluate(() => {
+  const i = document.querySelector('[data-toolfilter]');
+  return { top: Math.round(i.getBoundingClientRect().top) };
+});
+check('fix: focus scrolls search input near top on mobile', s.top < 120, 'top=' + s.top);
+
+// "calc" now shows every match (10), and the long list scrolls inside 60vh
+await page.keyboard.type('calc', { delay: 40 });
+await new Promise((r) => setTimeout(r, 400));
+s = await page.evaluate(() => {
+  const list = document.querySelector('[data-suggestions]');
+  return { n: list.querySelectorAll('a').length, scrollable: list.scrollHeight > list.clientHeight + 1 };
+});
+check('fix: "calc" shows all 10 matches, no cap', s.n === 10, 'n=' + s.n);
+check('fix: long dropdown scrolls (60vh cap)', s.scrollable);
+
+// Enter with several matches and none highlighted must NOT jump anywhere
+await page.keyboard.press('Enter');
+await new Promise((r) => setTimeout(r, 500));
+check('fix: Enter with many matches stays put', page.url().endsWith('/'), page.url());
+
+// ArrowDown twice highlights BMI; Enter then goes to the highlighted one
+await page.keyboard.press('ArrowDown');
+await page.keyboard.press('ArrowDown');
+await new Promise((r) => setTimeout(r, 200));
+s = await page.evaluate(() => ({
+  active: document.querySelector('[data-toolfilter]').getAttribute('aria-activedescendant'),
+}));
+await page.keyboard.press('Enter');
+await page.waitForNavigation({ waitUntil: 'networkidle0', timeout: 30000 }).catch(() => {});
+check('fix: ArrowDown+Enter goes to the highlighted suggestion', page.url().endsWith('/bmi-calculator/') && s.active === 'suggest-1', page.url() + ' active=' + s.active);
+
+// clear button: appears with text, 44px, clears the input and closes the list
+await page.goto('http://localhost:8931/', { waitUntil: 'networkidle0', timeout: 30000 });
+await page.tap('[data-toolfilter]');
+await page.keyboard.type('salary', { delay: 50 });
+await new Promise((r) => setTimeout(r, 400));
+s = await page.evaluate(() => {
+  const b = document.querySelector('[data-clear]');
+  const r = b.getBoundingClientRect();
+  return { visible: !b.hidden, w: Math.round(r.width), h: Math.round(r.height) };
+});
+check('fix: clear button shows at 44px', s.visible && s.w === 44 && s.h === 44, JSON.stringify(s));
+await page.tap('[data-clear]');
+await new Promise((r) => setTimeout(r, 300));
+s = await page.evaluate(() => ({
+  value: document.querySelector('[data-toolfilter]').value,
+  listHidden: document.querySelector('[data-suggestions]').hidden,
+  clearHidden: document.querySelector('[data-clear]').hidden,
+}));
+check('fix: clear button empties input and closes list', s.value === '' && s.listHidden && s.clearHidden, JSON.stringify(s));
+
+// drawer: links >= 44px, close button 44px, link text aligns with wordmark
+await page.tap('[data-menubtn]');
+await new Promise((r) => setTimeout(r, 450));
+s = await page.evaluate(() => {
+  const links = [...document.querySelectorAll('.drawer nav a')];
+  const closeBtn = document.querySelector('[data-menuclose]');
+  const cr = closeBtn.getBoundingClientRect();
+  const word = document.querySelector('.drawer-head .wordmark').getBoundingClientRect();
+  return {
+    linkH: Math.min(...links.map((a) => Math.round(a.getBoundingClientRect().height))),
+    closeW: Math.round(cr.width), closeH: Math.round(cr.height),
+    alignDiff: Math.abs(Math.round(links[0].getBoundingClientRect().left) - Math.round(word.left)),
+  };
+});
+check('fix: drawer links >= 44px tall', s.linkH >= 44, 'min=' + s.linkH);
+check('fix: drawer close button is 44px', s.closeW === 44 && s.closeH === 44, s.closeW + 'x' + s.closeH);
+check('fix: drawer link text aligns with wordmark', s.alignDiff <= 1, 'diff=' + s.alignDiff);
+await page.tap('[data-menuclose]');
+await new Promise((r) => setTimeout(r, 450));
+
+// breadcrumb "Home" aligns with the H1 on a tool page
+await page.goto('http://localhost:8931/age-calculator/', { waitUntil: 'networkidle0', timeout: 30000 });
+s = await page.evaluate(() => {
+  const a = document.querySelector('.crumbs a');
+  // measure the "Home" text itself, not the link's padded box
+  const range = document.createRange();
+  range.selectNodeContents(a);
+  const textLeft = range.getBoundingClientRect().left;
+  const h1 = document.querySelector('h1').getBoundingClientRect();
+  return { diff: Math.abs(Math.round(textLeft) - Math.round(h1.left)) };
+});
+check('fix: breadcrumb aligns with H1', s.diff <= 1, 'diff=' + s.diff);
+
+// language select: arrowing to Español must NOT navigate; leaving it does
+await page.goto('http://localhost:8931/', { waitUntil: 'networkidle0', timeout: 30000 });
+await page.focus('[data-langsel]');
+await page.keyboard.press('ArrowDown');
+await new Promise((r) => setTimeout(r, 400));
+s = await page.evaluate(() => ({ url: location.pathname, value: document.querySelector('[data-langsel]').value }));
+check('fix: arrowing the language select does not navigate', s.url === '/' && s.value === '/es/', JSON.stringify(s));
+await page.keyboard.press('Tab');
+await page.waitForNavigation({ waitUntil: 'networkidle0', timeout: 30000 }).catch(() => {});
+check('fix: leaving the select navigates to the picked language', page.url().endsWith('/es/'), page.url());
+
 // ---------- desktop 1280px ----------
 const d = await browser.newPage();
 await d.setViewport({ width: 1280, height: 900 });
@@ -145,6 +246,30 @@ check('desktop: inline nav visible, one row', s.navVisible && s.navLinksRow);
 check('desktop: language select visible in header', s.langVisible);
 check('desktop: no horizontal overflow', s.overflow === 0, 'overflow=' + s.overflow);
 await d.screenshot({ path: 'shots/home-desktop-after.png' });
+
+// desktop: current section is marked aria-current="page" and bold on a tool page
+await d.goto('http://localhost:8931/age-calculator/', { waitUntil: 'networkidle0', timeout: 30000 });
+s = await d.evaluate(() => {
+  const a = document.querySelector('.site-head nav a[aria-current="page"]');
+  return { text: a ? a.textContent.trim() : null, bold: a ? getComputedStyle(a).fontWeight : null };
+});
+check('desktop: current section marked aria-current="page" and bold', s.text === 'Dates' && Number(s.bold) >= 600, JSON.stringify(s));
+
+// French header at tablet widths: nav must stay on one row, no overflow
+for (const w of [768, 1024]) {
+  const f = await browser.newPage();
+  await f.setViewport({ width: w, height: 900 });
+  await f.goto('http://localhost:8931/fr/', { waitUntil: 'networkidle0', timeout: 30000 });
+  const r = await f.evaluate(() => {
+    const nav = document.querySelector('.drawer nav');
+    return {
+      oneRow: new Set([...nav.querySelectorAll('a')].map((a) => Math.round(a.getBoundingClientRect().top))).size === 1,
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    };
+  });
+  check(`desktop: FR nav one row, no overflow at ${w}px`, r.oneRow && r.overflow === 0, JSON.stringify(r));
+  await f.close();
+}
 
 await browser.close();
 console.log(fails ? `\n${fails} FAILURES` : '\nALL PASS');
