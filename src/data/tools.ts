@@ -167,13 +167,13 @@ export const TOOLS: ToolInfo[] = [
   "path": "/es/calculadora-dinero-youtube/",
   "lang": "es",
   "cat": "creator",
-  "name": "Calculadora de dinero de YouTube"
+  "name": "Calculadora de ingresos de YouTube"
  },
  {
   "path": "/es/calculadora-dinero-tiktok/",
   "lang": "es",
   "cat": "creator",
-  "name": "Calculadora de dinero de TikTok"
+  "name": "Calculadora de ingresos de TikTok"
  },
  {
   "path": "/es/quien-no-me-sigue-en-instagram/",

@@ -5,7 +5,12 @@ const page = await browser.newPage();
 const results = [];
 const check = (name, got, want) => results.push([name, got.includes(want), got.slice(0, 130)]);
 
-// ES age: born 14 Mar 1990 on 13 Nov 2026 -> 36 años, 13.393 días
+// ES age: born 14 Mar 1990 -> 36 años, total days from birth to today.
+// The total-days figure drifts by one every day, so compute it instead of hardcoding it.
+const birthUTC = Date.UTC(1990, 2, 14);
+const nowD = new Date();
+const todayUTC = Date.UTC(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+const totalDays = Math.round((todayUTC - birthUTC) / 86400000).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 await page.goto('http://localhost:8931/es/calculadora-de-edad/', { waitUntil: 'networkidle0' });
 await page.evaluate(() => {
   const d = document.getElementById('dob');
@@ -14,7 +19,7 @@ await page.evaluate(() => {
 });
 await new Promise((r) => setTimeout(r, 300));
 check('es age', await page.$eval('#out', (e) => e.textContent), '36 años');
-check('es age days', await page.$eval('#out', (e) => e.textContent), '13.393');
+check('es age days', await page.$eval('#out', (e) => e.textContent), totalDays);
 
 // ES promedio: prefilled rows -> Nota media 8,11
 await page.goto('http://localhost:8931/es/calculadora-de-promedio/', { waitUntil: 'networkidle0' });
