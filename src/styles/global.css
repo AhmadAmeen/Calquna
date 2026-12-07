@@ -42,7 +42,7 @@ a:hover { text-decoration-thickness: 2px; }
 .wordmark { font: 600 1.375rem/1 var(--font-display); color: var(--color-paper); text-decoration: none; letter-spacing: -0.02em; }
 .site-head nav { display: flex; gap: var(--space-lg); margin-left: auto; flex-wrap: wrap; }
 .site-head nav a { font: 500 var(--text-sm)/1 var(--font-body); color: var(--color-nav-dim); text-decoration: none; }
-.site-head nav a[aria-current="page"] { color: var(--color-paper); font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 3px; }
+.site-head nav a[aria-current="page"] { color: var(--color-paper); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 3px; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lang-switch select { background: var(--color-ink); color: var(--color-paper); border: 1px solid var(--color-nav-dim); border-radius: var(--radius-pill); font: 500 var(--text-sm)/1.2 var(--font-body); padding: 0.4rem 0.5rem; cursor: pointer; }
@@ -60,8 +60,12 @@ a:hover { text-decoration-thickness: 2px; }
   .menu-bars { display: inline-flex; flex-direction: column; gap: var(--space-2xs); }
   .menu-bars span { display: block; width: 16px; height: 2px; background: var(--color-paper); }
   .scrim { position: fixed; inset: 0; background: var(--color-scrim); z-index: 55; }
-  .drawer { position: fixed; top: 0; right: 0; height: 100dvh; width: min(20rem, 86vw); background: var(--color-ink); z-index: 60; transform: translateX(105%); transition: transform 0.25s ease; display: flex; flex-direction: column; padding: var(--space-md); gap: var(--space-lg); border-left: 2px solid var(--color-accent); box-shadow: -12px 0 24px var(--color-drawer-shadow); overflow-y: auto; }
-  .site-head.open .drawer { transform: none; }
+  .drawer { position: fixed; top: 0; right: 0; height: 100dvh; width: min(20rem, 86vw); background: var(--color-ink); z-index: 60; transform: translateX(105%); transition: transform 0.25s ease, visibility 0s linear 0.25s; display: flex; flex-direction: column; padding: var(--space-md); gap: var(--space-lg); border-left: 2px solid var(--color-accent); overflow-y: auto; visibility: hidden; }
+  .site-head.open .drawer { transform: none; box-shadow: -12px 0 24px var(--color-drawer-shadow); visibility: visible; transition: transform 0.25s ease, visibility 0s; }
+  /* The current-section marker stays bold in the vertical drawer list, where
+     the weight change shifts nothing; the desktop nav keeps one weight so the
+     links do not move between pages. */
+  .site-head .drawer nav a[aria-current="page"] { font-weight: 600; }
   .drawer-head { display: flex; align-items: center; justify-content: space-between; }
   .menu-close { background: transparent; color: var(--color-paper); border: 1px solid var(--color-nav-dim); border-radius: 50%; width: 2.75rem; height: 2.75rem; font-size: 1.4rem; line-height: 1; cursor: pointer; }
   .site-head .drawer nav { flex-direction: column; flex-wrap: nowrap; margin-left: 0; gap: 0; }
@@ -109,7 +113,7 @@ main:has(.fig--school) .sheet { border-top: 3px solid var(--c-school); }
 main:has(.fig--utilities) .sheet { border-top: 3px solid var(--c-utilities); }
 main:has(.fig--creator) .sheet { border-top: 3px solid var(--c-creator); }
 
-main { padding: var(--space-xl) 0; }
+main { padding: var(--space-xl) 0; flex: 1 0 auto; }
 
 .lede { font-size: 1.1875rem; line-height: 1.5; max-width: 58ch; }
 

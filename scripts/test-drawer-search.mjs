@@ -58,6 +58,16 @@ await new Promise((r) => setTimeout(r, 450));
 await page.tap('[data-menuclose]');
 await new Promise((r) => setTimeout(r, 450));
 s = await page.evaluate(() => {
+  const drawer = document.querySelector('.drawer');
+  const cs = getComputedStyle(drawer);
+  // a closed drawer must not be tabbable: visibility hidden takes its links
+  // out of the tab order, and its shadow must not bleed onto the page
+  const link = document.querySelector('.drawer nav a');
+  const linkVisible = getComputedStyle(link).visibility;
+  return { visibility: cs.visibility, boxShadow: cs.boxShadow, linkVisibility: linkVisible };
+});
+check('fix: closed drawer hidden, no shadow, links not tabbable', s.visibility === 'hidden' && s.boxShadow === 'none' && s.linkVisibility === 'hidden', JSON.stringify(s));
+s = await page.evaluate(() => {
   const r = document.querySelector('.drawer').getBoundingClientRect();
   return { off: r.left >= window.innerWidth - 5, expanded: document.querySelector('[data-menubtn]').getAttribute('aria-expanded') };
 });
@@ -216,8 +226,12 @@ s = await page.evaluate(() => {
 });
 check('fix: breadcrumb aligns with H1', s.diff <= 1, 'diff=' + s.diff);
 
-// language select: arrowing to Español must NOT navigate; leaving it does
+// language select: arrowing to Español must NOT navigate; leaving it does.
+// The select lives inside the mobile drawer, and the closed drawer is
+// visibility:hidden (its links are not tabbable), so open it first.
 await page.goto('http://localhost:8931/', { waitUntil: 'networkidle0', timeout: 30000 });
+await page.tap('[data-menubtn]');
+await new Promise((r) => setTimeout(r, 450));
 await page.focus('[data-langsel]');
 await page.keyboard.press('ArrowDown');
 await new Promise((r) => setTimeout(r, 400));
@@ -247,13 +261,15 @@ check('desktop: language select visible in header', s.langVisible);
 check('desktop: no horizontal overflow', s.overflow === 0, 'overflow=' + s.overflow);
 await d.screenshot({ path: 'shots/home-desktop-after.png' });
 
-// desktop: current section is marked aria-current="page" and bold on a tool page
+// desktop: current section is marked aria-current="page" with an underline
+// and a constant weight, so the nav does not shift between pages
 await d.goto('http://localhost:8931/age-calculator/', { waitUntil: 'networkidle0', timeout: 30000 });
 s = await d.evaluate(() => {
   const a = document.querySelector('.site-head nav a[aria-current="page"]');
-  return { text: a ? a.textContent.trim() : null, bold: a ? getComputedStyle(a).fontWeight : null };
+  const cs = a ? getComputedStyle(a) : null;
+  return { text: a ? a.textContent.trim() : null, bold: cs ? cs.fontWeight : null, underline: cs ? cs.textDecorationLine : null };
 });
-check('desktop: current section marked aria-current="page" and bold', s.text === 'Dates' && Number(s.bold) >= 600, JSON.stringify(s));
+check('desktop: current section marked aria-current="page", underlined, same weight', s.text === 'Dates' && Number(s.bold) === 500 && s.underline.includes('underline'), JSON.stringify(s));
 
 // French header at tablet widths: nav must stay on one row, no overflow
 for (const w of [768, 1024]) {
