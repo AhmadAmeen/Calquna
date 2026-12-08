@@ -10,7 +10,7 @@ const faqSchema = {
       name: '¿Cómo se calcula la edad exacta?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Se cuentan primero los años completos, luego los meses completos y por último los días que quedan, tomando días del mes anterior cuando todavía no se ha llegado al día del mes. Es el mismo método que usa una oficina de pasaportes.',
+        text: 'Se cuentan primero los años completos, luego los meses completos y por último los días que quedan. Se suman meses enteros a la fecha de nacimiento mientras el resultado no pase de la segunda fecha; si un mes es demasiado corto para el día de nacimiento, se usa su último día. Un cumpleaños el 29 de febrero se cuenta desde el 1 de marzo en los años sin esa fecha.',
       },
     },
     {
@@ -18,7 +18,7 @@ const faqSchema = {
       name: '¿Qué pasa si nací un 29 de febrero?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'En un año sin 29 de febrero, la mayoría de los países considera el 1 de marzo como el cumpleaños legal, aunque algunos usan el 28 de febrero. Esta calculadora te suma un año el 1 de marzo en los años no bisiestos.',
+        text: 'En un año sin 29 de febrero, la práctica varía: algunos lugares usan el 1 de marzo como cumpleaños y otros el 28 de febrero. Esta calculadora te suma un año el 1 de marzo en los años no bisiestos.',
       },
     },
   ],
@@ -43,9 +43,6 @@ const faqSchema = {
     Obtienes la edad exacta tal como la contaría una persona en papel: los años completos,
     luego los meses completos y después los días que sobran.
   </p>
-    <figure class="fig fig--dates"><img src="/img/dates.webp" alt="Una agenda de papel abierta en la vista mensual, con una taza de café" width="1200" height="514" decoding="async"></figure>
-    <nav class="onpage" aria-label="En esta página"><p class="onpage-title">En esta página</p><ul><li><a href="#como-funciona-el-conteo">Cómo funciona el conteo</a></li><li><a href="#un-ejemplo-resuelto-a-mano">Un ejemplo, resuelto a mano</a></li><li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li></ul></nav>
-
   <div class="sheet">
     <div class="field-grid">
       <div>
@@ -62,15 +59,19 @@ const faqSchema = {
       <p class="result-note">Elige una fecha de nacimiento y la respuesta aparecerá aquí.</p>
     </div>
   </div>
+    <figure class="fig fig--dates"><img src="/img/dates.webp" alt="Una agenda de papel abierta en la vista mensual, con una taza de café" width="1200" height="514" decoding="async"></figure>
+    <nav class="onpage" aria-label="En esta página"><p class="onpage-title">En esta página</p><ul><li><a href="#como-funciona-el-conteo">Cómo funciona el conteo</a></li><li><a href="#un-ejemplo-resuelto-a-mano">Un ejemplo, resuelto a mano</a></li><li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li></ul></nav>
 
   <h2 id="como-funciona-el-conteo">Cómo funciona el conteo</h2>
   <p>
     No hay una fórmula única para la edad, porque los meses tienen duraciones distintas. El
     método usado aquí es el que se usa en papel. Empieza por los años: resta el año de
     nacimiento del año actual. Si el cumpleaños todavía no ha llegado este año, resta uno.
-    Después cuenta los meses completos desde el último cumpleaños. Si el día del mes de hoy
-    es menor que el día de nacimiento, el último mes no está completo, así que se toma la
-    duración del mes que acaba de terminar y se cuentan desde ahí los días que quedan.
+    Después cuenta los meses completos: suma meses enteros a la fecha de nacimiento mientras
+    el resultado no pase de la segunda fecha. Si ese mes es demasiado corto para el día de
+    nacimiento (naciste un 31 y sumas un mes en abril), se usa su último día. Los días que
+    sobran se cuentan desde ahí. La excepción es el 29 de febrero: en los años sin esa fecha
+    se usa el 1 de marzo.
   </p>
   <p>
     Los años bisiestos los resuelve el propio calendario. Un año es bisiesto cuando es
@@ -79,10 +80,10 @@ const faqSchema = {
   </p>
 
   <h2 id="un-ejemplo-resuelto-a-mano">Un ejemplo, resuelto a mano</h2>
-  <p>Nacido el 14 de marzo de 1990, edad el 13 de noviembre de 2026:</p>
+  <p>Nacimiento: 14 de marzo de 1990; edad el 13 de noviembre de 2026:</p>
   <table>
     <thead>
-      <tr><th scope="col">Paso</th><th scope="col">Cálculo</th><th scope="col" class="num">Total parcial</th></tr>
+      <tr><th scope="col">Paso</th><th scope="col">Cálculo</th><th scope="col" class="num">Resultado</th></tr>
     </thead>
     <tbody>
       <tr><td>Años completos</td><td>Del 14 de marzo de 1990 al 14 de marzo de 2026</td><td class="num">36 años</td></tr>
@@ -92,7 +93,7 @@ const faqSchema = {
     </tbody>
   </table>
   <p>
-    Ese mismo periodo son 1.913 semanas y 2 días, o 321.432 horas. Las pequeñas diferencias
+    Ese mismo periodo son 1913 semanas y 2 días, o 321.432 horas. Las pequeñas diferencias
     de un día entre calculadoras suelen venir de si se cuenta o no el propio día inicial.
     Esta cuenta los días completos vividos, así que el día en que naciste es el día cero.
   </p>
@@ -102,14 +103,16 @@ const faqSchema = {
     <dt>¿Cómo se calcula la edad exacta?</dt>
     <dd>
       Se cuentan primero los años completos, luego los meses completos y por último los días
-      que quedan, tomando días del mes anterior cuando todavía no se ha llegado al día del
-      mes. Es el mismo método que usa una oficina de pasaportes.
+      que quedan. Se suman meses enteros a la fecha de nacimiento mientras el resultado no
+      pase de la segunda fecha; si un mes es demasiado corto para el día de nacimiento, se
+      usa su último día. Un cumpleaños el 29 de febrero se cuenta desde el 1 de marzo en los
+      años sin esa fecha.
     </dd>
     <dt>¿Qué pasa si nací un 29 de febrero?</dt>
     <dd>
-      En un año sin 29 de febrero, la mayoría de los países considera el 1 de marzo como
-      cumpleaños legal, aunque algunos usan el 28 de febrero. Esta calculadora te suma un año
-      el 1 de marzo en los años no bisiestos.
+      En un año sin 29 de febrero, la práctica varía: algunos lugares usan el 1 de marzo como
+      cumpleaños y otros el 28 de febrero. Esta calculadora te suma un año el 1 de marzo en
+      los años no bisiestos.
     </dd>
     <dt>¿Influye la hora del día?</dt>
     <dd>
@@ -121,46 +124,75 @@ const faqSchema = {
     <dd>No. El cálculo ocurre en tu navegador y la fecha desaparece cuando cierras la pestaña.</dd>
   </dl>
 
-  <p class="meta">Método: conteo de calendario con préstamo de días, como se usa para la edad legal. Página revisada por última vez el 13 de noviembre de 2026.</p>
+  <p class="meta">Método: conteo de meses completos desde la fecha de nacimiento, con los días que sobran contados desde el último mes completo. Página revisada por última vez el 8 de diciembre de 2026.</p>
 
   <script>
     const dobEl = document.getElementById('dob');
     const onEl = document.getElementById('ondate');
     const out = document.getElementById('out');
-    onEl.valueAsDate = new Date();
+    // La segunda fecha es hoy por defecto. Se pone como un valor YYYY-MM-DD
+    // con los campos locales del calendario, para que ningún huso horario
+    // pueda cambiar el día.
+    const today = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    onEl.value = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
 
-    function daysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
+    const pr = new Intl.PluralRules('es-ES');
+    const word = (n, one, other) => (pr.select(n) === 'one' ? one : other);
+    const unit = (n, one, other) => n + ' ' + word(n, one, other);
+
+    // Días del mes m (1-12) del año y.
+    const dim = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+    // La fecha de nacimiento más n meses enteros. Si el mes de destino es
+    // demasiado corto para el día de nacimiento, se usa su último día, salvo
+    // un nacimiento el 29 de febrero, que se cuenta desde el 1 de marzo en
+    // los años sin esa fecha.
+    function addMonths(by, bm, bd, n) {
+      const t = by * 12 + (bm - 1) + n;
+      const y = Math.floor(t / 12), m = (t % 12) + 1, last = dim(y, m);
+      if (bd <= last) return Date.UTC(y, m - 1, bd);
+      if (bm === 2 && bd === 29) return Date.UTC(y, 2, 1);
+      return Date.UTC(y, m - 1, last);
+    }
+    // Leer una fecha como campos de calendario, nunca como objeto Date, para
+    // que el día elegido sea el día contado en cualquier huso horario.
+    function parseDate(value) {
+      const p = value.split('-').map(Number);
+      return { y: p[0], m: p[1], d: p[2] };
+    }
 
     function compute() {
-      const dob = dobEl.valueAsDate;
-      const on = onEl.valueAsDate;
-      if (!dob || !on) {
+      if (!dobEl.value || !onEl.value) {
         out.innerHTML = '<p class="result-note">Elige ambas fechas y la respuesta aparecerá aquí.</p>';
         return;
       }
-      if (on < dob) {
-        out.innerHTML = '<p class="result-note">La segunda fecha es anterior a la fecha de nacimiento. Intercámbialas y prueba de nuevo.</p>';
+      const dob = parseDate(dobEl.value);
+      const on = parseDate(onEl.value);
+      const start = Date.UTC(dob.y, dob.m - 1, dob.d);
+      const end = Date.UTC(on.y, on.m - 1, on.d);
+      if (end < start) {
+        out.innerHTML = '<p class="result-note" role="alert">La segunda fecha es anterior a la fecha de nacimiento. Intercámbialas y prueba de nuevo.</p>';
         return;
       }
-      let y = on.getFullYear() - dob.getFullYear();
-      let m = on.getMonth() - dob.getMonth();
-      let d = on.getDate() - dob.getDate();
-      if (d < 0) {
-        m -= 1;
-        const prev = new Date(on.getFullYear(), on.getMonth(), 0);
-        d += prev.getDate();
-      }
-      if (m < 0) { y -= 1; m += 12; }
-      const totalDays = Math.round((Date.UTC(on.getFullYear(), on.getMonth(), on.getDate()) - Date.UTC(dob.getFullYear(), dob.getMonth(), dob.getDate())) / 86400000);
+      let n = (on.y - dob.y) * 12 + (on.m - dob.m);
+      if (addMonths(dob.y, dob.m, dob.d, n) > end) n -= 1;
+      const y = Math.floor(n / 12);
+      const m = n % 12;
+      const d = Math.round((end - addMonths(dob.y, dob.m, dob.d, n)) / 86400000);
+      const totalDays = Math.round((end - start) / 86400000);
       const weeks = Math.floor(totalDays / 7);
       const remDays = totalDays % 7;
       const hours = totalDays * 24;
       const fmt = (n) => n.toLocaleString('es-ES');
-      out.innerHTML =
-        '<p class="result-figure">' + y + ' años, ' + m + ' meses, ' + d + ' días</p>' +
-        '<p>Son <span class="num">' + fmt(totalDays) + '</span> días en total, o ' +
-        '<span class="num">' + fmt(weeks) + '</span> semanas y ' + remDays + ' días, o unas ' +
-        '<span class="num">' + fmt(hours) + '</span> horas.</p>';
+      let html = '<p class="result-figure">' + unit(y, 'año', 'años') + ', ' + unit(m, 'mes', 'meses') + ', ' + unit(d, 'día', 'días') + '</p>';
+      if (totalDays === 0) {
+        html += '<p>El mismo día: 0 días en total.</p>';
+      } else {
+        html += '<p>Son <span class="num">' + fmt(totalDays) + '</span> ' + word(totalDays, 'día', 'días') + ' en total, o ' +
+          '<span class="num">' + fmt(weeks) + '</span> ' + word(weeks, 'semana', 'semanas') + ' y ' + unit(remDays, 'día', 'días') + ', o ' +
+          '<span class="num">' + fmt(hours) + '</span> ' + word(hours, 'hora', 'horas') + '.</p>';
+      }
+      out.innerHTML = html;
     }
 
     document.getElementById('calc').addEventListener('click', compute);

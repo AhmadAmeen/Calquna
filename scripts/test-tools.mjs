@@ -5,16 +5,34 @@ const page = await browser.newPage();
 const results = [];
 const check = (name, got, want) => results.push([name, got.includes(want), got.slice(0, 110)]);
 
-// Age calculator: born 14 Mar 1990, on 13 Nov 2026 -> 36 years, 7 months, 30 days, 13,393 days
+// Age calculator: born 14 Mar 1990, on 13 Nov 2026 -> 36 years, 7 months, 30 days, 13,393 days.
+// Both dates are set explicitly so the check never drifts with "today".
+async function setAge(dob, on) {
+  await page.evaluate((dob, on) => {
+    const d = document.getElementById('dob');
+    const o = document.getElementById('ondate');
+    d.value = dob; o.value = on;
+    d.dispatchEvent(new Event('change', { bubbles: true }));
+    o.dispatchEvent(new Event('change', { bubbles: true }));
+  }, dob, on);
+  await new Promise((r) => setTimeout(r, 300));
+}
 await page.goto('http://localhost:8931/age-calculator/', { waitUntil: 'networkidle0' });
-await page.evaluate(() => {
-  const d = document.getElementById('dob');
-  d.value = '1990-03-14';
-  d.dispatchEvent(new Event('change', { bubbles: true }));
-});
-await new Promise((r) => setTimeout(r, 300));
+await setAge('1990-03-14', '2026-11-13');
 check('age', await page.$eval('#out', (e) => e.textContent), '36 years, 7 months, 30 days');
 check('age days', await page.$eval('#out', (e) => e.textContent), '13,393');
+// Leap birthday: 29 Feb 2000 -> 1 Mar 2025 is 25 years exactly.
+await setAge('2000-02-29', '2025-03-01');
+check('age leap', await page.$eval('#out', (e) => e.textContent), '25 years, 0 months, 0 days');
+// Month-end borrow bug (Claude day 6): 31 Jan 2000 -> 1 Mar 2000 is 1 month, 1 day, never -1 days.
+await setAge('2000-01-31', '2000-03-01');
+check('age month end', await page.$eval('#out', (e) => e.textContent), '0 years, 1 month, 1 day');
+// Same day twice is 0 days and still shows a result.
+await setAge('2026-12-08', '2026-12-08');
+check('age same day', await page.$eval('#out', (e) => e.textContent), 'Same day: 0 days in total.');
+// Second date before the birth date is an honest error, not a wrong answer.
+await setAge('2026-12-08', '2020-01-01');
+check('age reversed', await page.$eval('#out', (e) => e.textContent), 'before the birth date');
 
 // Days between dates: 1 Jan 2026 -> 13 Nov 2026 = 316 days
 await page.goto('http://localhost:8931/days-between-dates/', { waitUntil: 'networkidle0' });

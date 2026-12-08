@@ -10,7 +10,7 @@ const faqSchema = {
       name: 'How is exact age calculated?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Count full years first, then full months, then the remaining days, borrowing days from the month before when the day of the month has not been reached yet. It is the same method a passport office uses.',
+        text: 'Count full years first, then full months, then the remaining days. Whole months are added to the birth date for as long as the result does not pass the second date; if a month is too short for the birth day, its last day is used. A 29 February birthday counts from 1 March in years without it.',
       },
     },
     {
@@ -18,7 +18,7 @@ const faqSchema = {
       name: 'What happens if I was born on 29 February?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'In a year without a 29 February, most countries treat 1 March as the legal birthday, some use 28 February. This calculator counts you a year older on 1 March in non-leap years.',
+        text: 'In a year without a 29 February, practice varies: some places use 1 March as the birthday, others 28 February. This calculator counts you a year older on 1 March in non-leap years.',
       },
     },
   ],
@@ -39,9 +39,6 @@ const faqSchema = {
     age the way a person would count it on paper: full years, then full months, then the days
     left over.
   </p>
-    <figure class="fig fig--dates"><img src="/img/dates.webp" alt="A paper planner open at a month view, with a cup of coffee" width="1200" height="514" decoding="async"></figure>
-    <nav class="onpage" aria-label="On this page"><p class="onpage-title">On this page</p><ul><li><a href="#how-the-counting-works">How the counting works</a></li><li><a href="#one-example-worked-by-hand">One example, worked by hand</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></nav>
-
   <div class="sheet">
     <div class="field-grid">
       <div>
@@ -58,15 +55,18 @@ const faqSchema = {
       <p class="result-note">Pick a birth date and the answer appears here.</p>
     </div>
   </div>
+    <figure class="fig fig--dates"><img src="/img/dates.webp" alt="A paper planner open at a month view, with a cup of coffee" width="1200" height="514" decoding="async"></figure>
+    <nav class="onpage" aria-label="On this page"><p class="onpage-title">On this page</p><ul><li><a href="#how-the-counting-works">How the counting works</a></li><li><a href="#one-example-worked-by-hand">One example, worked by hand</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></nav>
 
   <h2 id="how-the-counting-works">How the counting works</h2>
   <p>
     There is no single formula for age, because months have different lengths. The method used
     here is the one used on paper. Start with the years: subtract the birth year from the
-    current year. If the birthday has not happened yet this year, take one off. Then count the
-    full months since the last birthday. If the day of the month today is smaller than the
-    birth day, the last month is not complete, so borrow the length of the month that just
-    ended and count the remaining days from there.
+    current year. If the birthday has not happened yet this year, take one off. Then count
+    the full months: add whole months to the birth date for as long as the result does not
+    pass the second date. If a month is too short for the birth day (born on the 31st,
+    adding a month into April), use that month's last day. The days left over are counted
+    from there. 29 February is the one exception: in years without it, 1 March is used.
   </p>
   <p>
     Leap years are handled by the calendar itself. A year counts as a leap year when it divides
@@ -78,7 +78,7 @@ const faqSchema = {
   <p>Born on 14 March 1990, age on 13 November 2026:</p>
   <table>
     <thead>
-      <tr><th scope="col">Step</th><th scope="col">Working</th><th scope="col" class="num">Running total</th></tr>
+      <tr><th scope="col">Step</th><th scope="col">Working</th><th scope="col" class="num">Result</th></tr>
     </thead>
     <tbody>
       <tr><td>Full years</td><td>14 March 1990 to 14 March 2026</td><td class="num">36 years</td></tr>
@@ -97,14 +97,15 @@ const faqSchema = {
   <dl class="faq">
     <dt>How is exact age calculated?</dt>
     <dd>
-      Count full years first, then full months, then the remaining days, borrowing days from
-      the month before when the day of the month has not been reached yet. It is the same
-      method a passport office uses.
+      Count full years first, then full months, then the remaining days. Whole months are
+      added to the birth date for as long as the result does not pass the second date; if a
+      month is too short for the birth day, its last day is used. A 29 February birthday
+      counts from 1 March in years without it.
     </dd>
     <dt>What happens if I was born on 29 February?</dt>
     <dd>
-      In a year without a 29 February, most countries treat 1 March as the legal birthday,
-      though some use 28 February. This calculator counts you a year older on 1 March in
+      In a year without a 29 February, practice varies: some places use 1 March as the
+      birthday, others 28 February. This calculator counts you a year older on 1 March in
       non-leap years.
     </dd>
     <dt>Does the time of day matter?</dt>
@@ -116,46 +117,73 @@ const faqSchema = {
     <dd>No. The arithmetic happens in your browser and the date is gone when you close the tab.</dd>
   </dl>
 
-  <p class="meta">Method: calendar counting with borrowing, as used for legal age. Page last checked 13 November 2026.</p>
+  <p class="meta">Method: counting whole months from the birth date, with the leftover days counted from the last whole month. Page last checked 8 December 2026.</p>
 
   <script>
     const dobEl = document.getElementById('dob');
     const onEl = document.getElementById('ondate');
     const out = document.getElementById('out');
-    onEl.valueAsDate = new Date();
+    // Default second date is today. Set it as a plain YYYY-MM-DD value from
+    // local calendar fields, so no time zone can shift the day.
+    const today = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    onEl.value = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
 
-    function daysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
+    const pr = new Intl.PluralRules('en-GB');
+    const word = (n, one, other) => (pr.select(n) === 'one' ? one : other);
+    const unit = (n, one, other) => n + ' ' + word(n, one, other);
+
+    // Days in month m (1-12) of year y.
+    const dim = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+    // The birth date plus n whole months. If the target month is too short
+    // for the birth day, its last day is used — except a 29 February birth,
+    // which counts from 1 March in years without it.
+    function addMonths(by, bm, bd, n) {
+      const t = by * 12 + (bm - 1) + n;
+      const y = Math.floor(t / 12), m = (t % 12) + 1, last = dim(y, m);
+      if (bd <= last) return Date.UTC(y, m - 1, bd);
+      if (bm === 2 && bd === 29) return Date.UTC(y, 2, 1);
+      return Date.UTC(y, m - 1, last);
+    }
+    // Read a date input as calendar fields, never as a Date object, so the
+    // day the visitor picked is the day that is counted in every time zone.
+    function parseDate(value) {
+      const p = value.split('-').map(Number);
+      return { y: p[0], m: p[1], d: p[2] };
+    }
 
     function compute() {
-      const dob = dobEl.valueAsDate;
-      const on = onEl.valueAsDate;
-      if (!dob || !on) {
+      if (!dobEl.value || !onEl.value) {
         out.innerHTML = '<p class="result-note">Pick both dates and the answer appears here.</p>';
         return;
       }
-      if (on < dob) {
-        out.innerHTML = '<p class="result-note">The second date is before the birth date. Swap them around and try again.</p>';
+      const dob = parseDate(dobEl.value);
+      const on = parseDate(onEl.value);
+      const start = Date.UTC(dob.y, dob.m - 1, dob.d);
+      const end = Date.UTC(on.y, on.m - 1, on.d);
+      if (end < start) {
+        out.innerHTML = '<p class="result-note" role="alert">The second date is before the birth date. Swap them around and try again.</p>';
         return;
       }
-      let y = on.getFullYear() - dob.getFullYear();
-      let m = on.getMonth() - dob.getMonth();
-      let d = on.getDate() - dob.getDate();
-      if (d < 0) {
-        m -= 1;
-        const prev = new Date(on.getFullYear(), on.getMonth(), 0);
-        d += prev.getDate();
-      }
-      if (m < 0) { y -= 1; m += 12; }
-      const totalDays = Math.round((Date.UTC(on.getFullYear(), on.getMonth(), on.getDate()) - Date.UTC(dob.getFullYear(), dob.getMonth(), dob.getDate())) / 86400000);
+      let n = (on.y - dob.y) * 12 + (on.m - dob.m);
+      if (addMonths(dob.y, dob.m, dob.d, n) > end) n -= 1;
+      const y = Math.floor(n / 12);
+      const m = n % 12;
+      const d = Math.round((end - addMonths(dob.y, dob.m, dob.d, n)) / 86400000);
+      const totalDays = Math.round((end - start) / 86400000);
       const weeks = Math.floor(totalDays / 7);
       const remDays = totalDays % 7;
       const hours = totalDays * 24;
       const fmt = (n) => n.toLocaleString('en-GB');
-      out.innerHTML =
-        '<p class="result-figure">' + y + ' years, ' + m + ' months, ' + d + ' days</p>' +
-        '<p>That is <span class="num">' + fmt(totalDays) + '</span> days in total, or ' +
-        '<span class="num">' + fmt(weeks) + '</span> weeks and ' + remDays + ' days, or about ' +
-        '<span class="num">' + fmt(hours) + '</span> hours.</p>';
+      let html = '<p class="result-figure">' + unit(y, 'year', 'years') + ', ' + unit(m, 'month', 'months') + ', ' + unit(d, 'day', 'days') + '</p>';
+      if (totalDays === 0) {
+        html += '<p>Same day: 0 days in total.</p>';
+      } else {
+        html += '<p>That is <span class="num">' + fmt(totalDays) + '</span> ' + word(totalDays, 'day', 'days') + ' in total, or ' +
+          '<span class="num">' + fmt(weeks) + '</span> ' + word(weeks, 'week', 'weeks') + ' and ' + unit(remDays, 'day', 'days') + ', or about ' +
+          '<span class="num">' + fmt(hours) + '</span> ' + word(hours, 'hour', 'hours') + '.</p>';
+      }
+      out.innerHTML = html;
     }
 
     document.getElementById('calc').addEventListener('click', compute);

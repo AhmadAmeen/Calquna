@@ -169,7 +169,7 @@ input[type="checkbox"], input[type="radio"] { width: auto; accent-color: var(--c
 .btn--primary:active { background: var(--color-accent-2); }
 
 .result-figure {
-  font: 500 clamp(1.75rem, 5vw, 2.75rem)/1.1 var(--font-outlier);
+  font: 500 clamp(1.75rem, 5vw, 2.75rem)/1.1 var(--font-display);
   font-variant-numeric: tabular-nums;
   color: var(--color-ink);
   letter-spacing: -0.04em;
@@ -186,7 +186,7 @@ thead th {
   padding: 0.4rem 0.6rem 0.4rem 0;
 }
 td { border-top: var(--rule-hair) solid var(--color-rule); padding: 0.45rem 0.6rem 0.45rem 0; vertical-align: top; }
-.num, td.num { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; text-align: right; }
+.num, td.num { font-family: var(--font-body); font-variant-numeric: tabular-nums; text-align: right; }
 tr.point td { color: var(--color-ink); font-weight: 600; }
 .catalogue td:first-child { font-weight: 500; width: 34%; }
 .catalogue td:first-child a { display: inline-block; padding-block: 0.65rem; margin-block: -0.65rem; }
@@ -205,6 +205,7 @@ tr.point td { color: var(--color-ink); font-weight: 600; }
 .crumbs { font: 500 var(--text-md)/1.4 var(--font-body); color: var(--color-muted); margin: var(--space-md) 0 var(--space-md); margin-left: -0.25rem; }
 .crumbs a { color: var(--color-muted); display: inline-block; padding: 0.7rem 0.25rem; margin: -0.7rem 0; }
 .crumbs a:hover { color: var(--color-ink); }
+.crumbs span[aria-hidden="true"] { margin: 0 0.25rem; }
 .onpage { border-top: var(--rule-hair) solid var(--color-rule); border-bottom: var(--rule-hair) solid var(--color-rule); padding: var(--space-md) 0; margin: 0 0 var(--space-xl); }
 .onpage-title { font: 600 var(--text-sm)/1 var(--font-display); letter-spacing: 0.01em; margin-bottom: var(--space-sm); color: var(--color-ink); }
 .onpage ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
