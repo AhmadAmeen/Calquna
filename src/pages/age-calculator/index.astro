@@ -117,7 +117,7 @@ const faqSchema = {
     <dd>No. The arithmetic happens in your browser and the date is gone when you close the tab.</dd>
   </dl>
 
-  <p class="meta">Method: counting whole months from the birth date, with the leftover days counted from the last whole month. Page last checked 8 December 2026.</p>
+  <p class="meta">Method: counting whole months from the birth date, with the leftover days counted from the last whole month. Page last checked 9 December 2026.</p>
 
   <script>
     const dobEl = document.getElementById('dob');
@@ -133,17 +133,25 @@ const faqSchema = {
     const word = (n, one, other) => (pr.select(n) === 'one' ? one : other);
     const unit = (n, one, other) => n + ' ' + word(n, one, other);
 
+    // Date.UTC maps years 0-99 to 1900-1999, so build UTC dates with
+    // setUTCFullYear, which keeps the year the visitor typed.
+    const utc = (y, m, d) => {
+      const t = new Date(0);
+      t.setUTCFullYear(y, m, d);
+      return t.getTime();
+    };
+
     // Days in month m (1-12) of year y.
-    const dim = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const dim = (y, m) => new Date(utc(y, m, 0)).getUTCDate();
     // The birth date plus n whole months. If the target month is too short
     // for the birth day, its last day is used — except a 29 February birth,
     // which counts from 1 March in years without it.
     function addMonths(by, bm, bd, n) {
       const t = by * 12 + (bm - 1) + n;
       const y = Math.floor(t / 12), m = (t % 12) + 1, last = dim(y, m);
-      if (bd <= last) return Date.UTC(y, m - 1, bd);
-      if (bm === 2 && bd === 29) return Date.UTC(y, 2, 1);
-      return Date.UTC(y, m - 1, last);
+      if (bd <= last) return utc(y, m - 1, bd);
+      if (bm === 2 && bd === 29) return utc(y, 2, 1);
+      return utc(y, m - 1, last);
     }
     // Read a date input as calendar fields, never as a Date object, so the
     // day the visitor picked is the day that is counted in every time zone.
@@ -159,8 +167,8 @@ const faqSchema = {
       }
       const dob = parseDate(dobEl.value);
       const on = parseDate(onEl.value);
-      const start = Date.UTC(dob.y, dob.m - 1, dob.d);
-      const end = Date.UTC(on.y, on.m - 1, on.d);
+      const start = utc(dob.y, dob.m - 1, dob.d);
+      const end = utc(on.y, on.m - 1, on.d);
       if (end < start) {
         out.innerHTML = '<p class="result-note" role="alert">The second date is before the birth date. Swap them around and try again.</p>';
         return;

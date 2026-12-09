@@ -124,7 +124,7 @@ const faqSchema = {
     <dd>No. El cálculo ocurre en tu navegador y la fecha desaparece cuando cierras la pestaña.</dd>
   </dl>
 
-  <p class="meta">Método: conteo de meses completos desde la fecha de nacimiento, con los días que sobran contados desde el último mes completo. Página revisada por última vez el 8 de diciembre de 2026.</p>
+  <p class="meta">Método: conteo de meses completos desde la fecha de nacimiento, con los días que sobran contados desde el último mes completo. Página revisada por última vez el 9 de diciembre de 2026.</p>
 
   <script>
     const dobEl = document.getElementById('dob');
@@ -141,8 +141,16 @@ const faqSchema = {
     const word = (n, one, other) => (pr.select(n) === 'one' ? one : other);
     const unit = (n, one, other) => n + ' ' + word(n, one, other);
 
+    // Date.UTC convierte los años 0-99 en 1900-1999, así que las fechas UTC se
+    // construyen con setUTCFullYear, que conserva el año que escribió el visitante.
+    const utc = (y, m, d) => {
+      const t = new Date(0);
+      t.setUTCFullYear(y, m, d);
+      return t.getTime();
+    };
+
     // Días del mes m (1-12) del año y.
-    const dim = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const dim = (y, m) => new Date(utc(y, m, 0)).getUTCDate();
     // La fecha de nacimiento más n meses enteros. Si el mes de destino es
     // demasiado corto para el día de nacimiento, se usa su último día, salvo
     // un nacimiento el 29 de febrero, que se cuenta desde el 1 de marzo en
@@ -150,9 +158,9 @@ const faqSchema = {
     function addMonths(by, bm, bd, n) {
       const t = by * 12 + (bm - 1) + n;
       const y = Math.floor(t / 12), m = (t % 12) + 1, last = dim(y, m);
-      if (bd <= last) return Date.UTC(y, m - 1, bd);
-      if (bm === 2 && bd === 29) return Date.UTC(y, 2, 1);
-      return Date.UTC(y, m - 1, last);
+      if (bd <= last) return utc(y, m - 1, bd);
+      if (bm === 2 && bd === 29) return utc(y, 2, 1);
+      return utc(y, m - 1, last);
     }
     // Leer una fecha como campos de calendario, nunca como objeto Date, para
     // que el día elegido sea el día contado en cualquier huso horario.
@@ -168,8 +176,8 @@ const faqSchema = {
       }
       const dob = parseDate(dobEl.value);
       const on = parseDate(onEl.value);
-      const start = Date.UTC(dob.y, dob.m - 1, dob.d);
-      const end = Date.UTC(on.y, on.m - 1, on.d);
+      const start = utc(dob.y, dob.m - 1, dob.d);
+      const end = utc(on.y, on.m - 1, on.d);
       if (end < start) {
         out.innerHTML = '<p class="result-note" role="alert">La segunda fecha es anterior a la fecha de nacimiento. Intercámbialas y prueba de nuevo.</p>';
         return;

@@ -46,6 +46,44 @@ await page.evaluate(() => {
 await new Promise((r) => setTimeout(r, 300));
 check('days', await page.$eval('#out', (e) => e.textContent), '316 days');
 
+// Days between dates, Claude day 7: singular forms, swapped note, two-digit years.
+// "1 working dayThe" (no space in textContent) only matches the singular.
+await page.evaluate(() => {
+  const s = document.getElementById('start');
+  s.value = '2026-01-02';
+  const e = document.getElementById('end');
+  e.value = '2026-01-05';
+  const w = document.getElementById('workdays');
+  w.checked = true;
+  e.dispatchEvent(new Event('change', { bubbles: true }));
+});
+await new Promise((r) => setTimeout(r, 300));
+check('days singular', await page.$eval('#out', (e) => e.textContent), '1 working dayThe');
+check('days singular verb', await page.$eval('#out', (e) => e.textContent), '1 falls on');
+// Reversed dates show the swapped note.
+await page.evaluate(() => {
+  const s = document.getElementById('start');
+  s.value = '2026-11-13';
+  const e = document.getElementById('end');
+  e.value = '2026-01-01';
+  const w = document.getElementById('workdays');
+  w.checked = false;
+  e.dispatchEvent(new Event('change', { bubbles: true }));
+});
+await new Promise((r) => setTimeout(r, 300));
+check('days swapped', await page.$eval('#out', (e) => e.textContent), 'dates were swapped');
+// Two-digit year: 0099-03-01 -> 0100-03-01 is 365 days (year 100 is not a
+// leap year; the old Date.UTC code read it as 2000 and gave 366).
+await page.evaluate(() => {
+  const s = document.getElementById('start');
+  s.value = '0099-03-01';
+  const e = document.getElementById('end');
+  e.value = '0100-03-01';
+  e.dispatchEvent(new Event('change', { bubbles: true }));
+});
+await new Promise((r) => setTimeout(r, 300));
+check('days 2-digit year', await page.$eval('#out', (e) => e.textContent), '365 days');
+
 // BMI: 70 kg, 175 cm -> BMI 22.9
 await page.goto('http://localhost:8931/bmi-calculator/', { waitUntil: 'networkidle0' });
 await page.type('#kg', '70');

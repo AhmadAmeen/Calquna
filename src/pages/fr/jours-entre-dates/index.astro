@@ -15,9 +15,6 @@ import Base from '../../../layouts/Base.astro';
     Deux dates, une soustraction. Cette page compte les jours calendaires qui les séparent et,
     si vous cochez la case, seulement les jours du lundi au vendredi compris entre les deux.
   </p>
-    <figure class="fig fig--dates"><img src="/img/dates.webp" alt="Un agenda papier ouvert sur la vue mensuelle, avec une tasse de café" width="1200" height="514" decoding="async"></figure>
-    <nav class="onpage" aria-label="Sur cette page"><p class="onpage-title">Sur cette page</p><ul><li><a href="#ce-qui-compte-comme-un-jour-ici">Ce qui compte comme un jour ici</a></li><li><a href="#un-exemple-entierement-calcule">Un exemple, entièrement calculé</a></li><li><a href="#questions-frequentes">Questions fréquentes</a></li></ul></nav>
-
   <div class="sheet">
     <div class="field-grid">
       <div>
@@ -39,31 +36,43 @@ import Base from '../../../layouts/Base.astro';
       <p class="result-note">Choisissez deux dates et le compte apparaîtra ici.</p>
     </div>
   </div>
+    <figure class="fig fig--dates"><img src="/img/dates.webp" alt="Un agenda papier ouvert sur la vue mensuelle, avec une tasse de café" width="1200" height="514" decoding="async"></figure>
+    <nav class="onpage" aria-label="Sur cette page"><p class="onpage-title">Sur cette page</p><ul><li><a href="#ce-qui-compte-comme-un-jour-ici">Ce qui compte comme un jour ici</a></li><li><a href="#un-exemple-entierement-calcule">Un exemple, entièrement calculé</a></li><li><a href="#questions-frequentes">Questions fréquentes</a></li></ul></nav>
 
   <h2 id="ce-qui-compte-comme-un-jour-ici">Ce qui compte comme un jour ici</h2>
   <p>
     Le compte est le nombre de journées entières à attendre à partir de la première date pour
     atteindre la deuxième. Il ne compte pas le jour de départ lui-même. Ainsi, du 1er janvier
-    au 2 janvier, il y a un jour, pas deux. C’est ainsi que sont rédigés les délais de préavis,
-    les contrats de location et la plupart des échéances, et c’est donc ainsi que cette page
-    compte.
+    au 2 janvier, il y a un jour, pas deux. C’est la convention habituelle pour les délais de
+    préavis et beaucoup d’échéances ; vérifiez la formulation des vôtres, car certains
+    comptent les deux extrémités.
   </p>
   <p>
     Si vous avez besoin d’un compte qui inclut le premier et le dernier jour, ajoutez un au
-    résultat. Beaucoup de gens comptent ainsi pour les nuits d’hôtel et les réservations de
-    vacances, et aucune des deux façons n’est fausse : ce sont simplement deux questions
-    différentes.
+    résultat. Cela convient aux jours où vous êtes présent, comme les jours de congé, de
+    congrès ou un voyage compté en jours. Les nuits d’hôtel, c’est l’inverse : une nuit,
+    c’est la sortie moins l’entrée, donc du 1er janvier au 2 janvier, il y a une nuit,
+    exactement ce que montre l’outil.
+  </p>
+  <p>
+    Le compte des jours ouvrés fonctionne de la même façon : il exclut la première date et
+    compte les jours ouvrés qui suivent, jusqu’à la deuxième date incluse. Du vendredi
+    2 janvier au lundi 5 janvier 2026, il y a donc 1 jour ouvré, alors que la fonction
+    NB.JOURS.OUVRES d’Excel en donne 2, parce qu’elle compte les deux extrémités. Ajouter un
+    ne correspond à Excel que lorsque la première date tombe un jour ouvré ; si elle tombe un
+    samedi ou un dimanche, le résultat est déjà correct. À noter : en France, on distingue
+    les jours ouvrés (du lundi au vendredi) des jours ouvrables (du lundi au samedi).
   </p>
 
   <h2 id="un-exemple-entierement-calcule">Un exemple, entièrement calculé</h2>
-  <table>
+  <table class="table--text">
     <thead>
       <tr><th scope="col">Période</th><th scope="col">Calcul</th><th scope="col" class="num">Jours</th></tr>
     </thead>
     <tbody>
-      <tr><td>Du 1er janvier 2026 au 13 novembre 2026</td><td>Du jour 1 de l’année au jour 317</td><td class="num">316</td></tr>
-      <tr><td>Même période, week-ends retirés</td><td>45 semaines complètes, plus les jours supplémentaires</td><td class="num">226</td></tr>
-      <tr class="point"><td>Du 1er janvier 2026 au 1er janvier 2027</td><td>Une année ordinaire, non bissextile</td><td class="num">365</td></tr>
+      <tr><td>Du 1er&nbsp;janvier&nbsp;2026 au 13&nbsp;novembre&nbsp;2026</td><td>Du jour 1 de l’année au jour 317</td><td class="num">316</td></tr>
+      <tr><td>Même période, week-ends retirés</td><td>45 × 5 = 225, plus 1 jour supplémentaire (vendredi 13 novembre) = 226</td><td class="num">226</td></tr>
+      <tr class="point"><td>Du 1er&nbsp;janvier&nbsp;2026 au 1er&nbsp;janvier&nbsp;2027</td><td>Vérification : une année complète, non bissextile</td><td class="num">365</td></tr>
     </tbody>
   </table>
 
@@ -72,7 +81,7 @@ import Base from '../../../layouts/Base.astro';
     <dt>Le premier jour est-il compté ?</dt>
     <dd>
       Non. La page compte les jours entre les deux dates : le premier jour est le jour zéro.
-      Ajoutez un au résultat si votre formulaire ou votre réservation compte les deux
+      Ajoutez un au résultat si votre formulaire ou votre demande de congé compte les deux
       extrémités.
     </dd>
     <dt>Et les jours fériés ?</dt>
@@ -85,13 +94,23 @@ import Base from '../../../layouts/Base.astro';
     <dd>Oui. La page les inverse simplement et compte la même période. Le résultat est toujours positif.</dd>
   </dl>
 
-  <p class="meta">Méthode : journées calendaires entières entre les deux dates, comptées sur le calendrier UTC pour que le changement d’heure n’ajoute ni ne retire jamais un jour. Page vérifiée pour la dernière fois le 13 novembre 2026.</p>
+  <p class="meta">Méthode : journées calendaires entières entre les deux dates, comptées sur le calendrier UTC pour que le changement d’heure n’ajoute ni ne retire jamais un jour. Page vérifiée pour la dernière fois le 9 décembre 2026.</p>
 
   <script>
     const sEl = document.getElementById('start');
     const eEl = document.getElementById('end');
     const wEl = document.getElementById('workdays');
     const out = document.getElementById('out');
+
+    // Date.UTC assimile les années 0-99 à 1900-1999 : les dates UTC sont donc
+    // construites avec setUTCFullYear, qui conserve l’année saisie par le visiteur.
+    function utcDate(d) {
+      const t = new Date(0);
+      t.setUTCFullYear(d.getFullYear(), d.getMonth(), d.getDate());
+      return t.getTime();
+    }
+    const pr = new Intl.PluralRules('fr-FR');
+    const word = (n, one, other) => (pr.select(n) === 'one' ? one : other);
 
     function compute() {
       const s = sEl.valueAsDate;
@@ -100,19 +119,21 @@ import Base from '../../../layouts/Base.astro';
         out.innerHTML = '<p class="result-note">Choisissez deux dates et le compte apparaîtra ici.</p>';
         return;
       }
-      const a = Date.UTC(s.getFullYear(), s.getMonth(), s.getDate());
-      const b = Date.UTC(e.getFullYear(), e.getMonth(), e.getDate());
+      const a = utcDate(s);
+      const b = utcDate(e);
       const lo = Math.min(a, b);
       const hi = Math.max(a, b);
+      const swapped = b < a;
       const days = Math.round((hi - lo) / 86400000);
       const fmt = (n) => n.toLocaleString('fr-FR');
+      const swapNote = swapped ? ' Les dates ont été inversées : la seconde date était antérieure à la première.' : '';
       if (!wEl.checked) {
         const weeks = Math.floor(days / 7);
         const rem = days % 7;
         out.innerHTML =
-          '<p class="result-figure">' + fmt(days) + ' jours</p>' +
+          '<p class="result-figure">' + fmt(days) + ' ' + word(days, 'jour', 'jours') + '</p>' +
           '<p>Cela fait ' + fmt(weeks) + ' semaine' + (weeks === 1 ? '' : 's') + ' complète' + (weeks === 1 ? '' : 's') + ' et ' + rem + ' jour' + (rem === 1 ? '' : 's') + ' supplémentaire' + (rem === 1 ? '' : 's') + ', ou ' +
-          fmt(days * 24) + ' heures, si vous préférez compter en heures.</p>';
+          fmt(days * 24) + ' heures, si vous préférez compter en heures.' + swapNote + '</p>';
         return;
       }
       let work = 0;
@@ -121,9 +142,9 @@ import Base from '../../../layouts/Base.astro';
         if (dow >= 1 && dow <= 5) work += 1;
       }
       out.innerHTML =
-        '<p class="result-figure">' + fmt(work) + ' jours ouvrés</p>' +
+        '<p class="result-figure">' + fmt(work) + ' ' + word(work, 'jour ouvré', 'jours ouvrés') + '</p>' +
         '<p>La période complète compte ' + fmt(days) + ' jours calendaires, dont ' + fmt(work) +
-        ' tombent du lundi au vendredi. Les jours fériés ne sont pas retirés : vérifiez votre calendrier local.</p>';
+        ' ' + word(work, 'tombe', 'tombent') + ' du lundi au vendredi. Les jours fériés ne sont pas retirés : vérifiez votre calendrier local.' + swapNote + '</p>';
     }
 
     document.getElementById('calc').addEventListener('click', compute);

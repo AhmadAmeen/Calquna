@@ -124,7 +124,7 @@ const faqSchema = {
     <dd>Non. Le calcul se fait dans votre navigateur et la date disparaît quand vous fermez l’onglet.</dd>
   </dl>
 
-  <p class="meta">Méthode : comptage des mois entiers depuis la date de naissance, les jours restants étant comptés depuis le dernier mois entier. Page vérifiée pour la dernière fois le 8 décembre 2026.</p>
+  <p class="meta">Méthode : comptage des mois entiers depuis la date de naissance, les jours restants étant comptés depuis le dernier mois entier. Page vérifiée pour la dernière fois le 9 décembre 2026.</p>
 
   <script>
     const dobEl = document.getElementById('dob');
@@ -141,8 +141,16 @@ const faqSchema = {
     const word = (n, one, other) => (pr.select(n) === 'one' ? one : other);
     const unit = (n, one, other) => n + ' ' + word(n, one, other);
 
+    // Date.UTC assimile les années 0-99 à 1900-1999 : les dates UTC sont donc
+    // construites avec setUTCFullYear, qui conserve l’année saisie par le visiteur.
+    const utc = (y, m, d) => {
+      const t = new Date(0);
+      t.setUTCFullYear(y, m, d);
+      return t.getTime();
+    };
+
     // Jours du mois m (1-12) de l’année y.
-    const dim = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const dim = (y, m) => new Date(utc(y, m, 0)).getUTCDate();
     // La date de naissance plus n mois entiers. Si le mois d’arrivée est trop
     // court pour le jour de naissance, on prend son dernier jour, sauf pour
     // une naissance un 29 février, qui se compte à partir du 1er mars dans
@@ -150,9 +158,9 @@ const faqSchema = {
     function addMonths(by, bm, bd, n) {
       const t = by * 12 + (bm - 1) + n;
       const y = Math.floor(t / 12), m = (t % 12) + 1, last = dim(y, m);
-      if (bd <= last) return Date.UTC(y, m - 1, bd);
-      if (bm === 2 && bd === 29) return Date.UTC(y, 2, 1);
-      return Date.UTC(y, m - 1, last);
+      if (bd <= last) return utc(y, m - 1, bd);
+      if (bm === 2 && bd === 29) return utc(y, 2, 1);
+      return utc(y, m - 1, last);
     }
     // Lire une date comme des champs de calendrier, jamais comme un objet
     // Date, pour que le jour choisi soit le jour compté dans tous les fuseaux
@@ -169,8 +177,8 @@ const faqSchema = {
       }
       const dob = parseDate(dobEl.value);
       const on = parseDate(onEl.value);
-      const start = Date.UTC(dob.y, dob.m - 1, dob.d);
-      const end = Date.UTC(on.y, on.m - 1, on.d);
+      const start = utc(dob.y, dob.m - 1, dob.d);
+      const end = utc(on.y, on.m - 1, on.d);
       if (end < start) {
         out.innerHTML = '<p class="result-note" role="alert">La deuxième date est antérieure à la date de naissance. Inversez-les et réessayez.</p>';
         return;

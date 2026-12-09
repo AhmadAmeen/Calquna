@@ -15,9 +15,6 @@ import Base from '../../../layouts/Base.astro';
     Dos fechas, una resta. Esta página cuenta los días de calendario entre ambas y, si marcas
     la casilla, solo los días de lunes a viernes que hay en medio.
   </p>
-    <figure class="fig fig--dates"><img src="/img/dates.webp" alt="Una agenda de papel abierta en la vista mensual, con una taza de café" width="1200" height="514" decoding="async"></figure>
-    <nav class="onpage" aria-label="En esta página"><p class="onpage-title">En esta página</p><ul><li><a href="#que-cuenta-como-dia-aqui">Qué cuenta como día aquí</a></li><li><a href="#un-ejemplo-resuelto-a-mano">Un ejemplo, resuelto a mano</a></li><li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li></ul></nav>
-
   <div class="sheet">
     <div class="field-grid">
       <div>
@@ -39,29 +36,40 @@ import Base from '../../../layouts/Base.astro';
       <p class="result-note">Elige dos fechas y el conteo aparecerá aquí.</p>
     </div>
   </div>
+    <figure class="fig fig--dates"><img src="/img/dates.webp" alt="Una agenda de papel abierta en la vista mensual, con una taza de café" width="1200" height="514" decoding="async"></figure>
+    <nav class="onpage" aria-label="En esta página"><p class="onpage-title">En esta página</p><ul><li><a href="#que-cuenta-como-dia-aqui">Qué cuenta como día aquí</a></li><li><a href="#un-ejemplo-resuelto-a-mano">Un ejemplo, resuelto a mano</a></li><li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li></ul></nav>
 
   <h2 id="que-cuenta-como-dia-aqui">Qué cuenta como día aquí</h2>
   <p>
     El conteo es el número de días completos que hay que esperar desde la primera fecha para
     llegar a la segunda. No cuenta el propio día inicial. Así, del 1 de enero al 2 de enero
-    hay un día, no dos. Es la forma en que se escriben los plazos de preaviso, los contratos
-    de alquiler y la mayoría de las fechas límite, y por eso esta página cuenta así.
+    hay un día, no dos. Es la convención habitual para los plazos de preaviso y muchas fechas
+    límite; revisa la redacción de las tuyas, porque algunas cuentan ambos extremos.
   </p>
   <p>
     Si necesitas que el conteo incluya el primer y el último día, suma uno al resultado.
-    Mucha gente lo necesita así para las noches de hotel y las reservas de vacaciones, y
-    ninguna de las dos formas está mal: son preguntas distintas.
+    Eso sirve para los días en los que estás presente, como los días de vacaciones, de
+    congreso o un viaje contado en días. Las noches de hotel son lo contrario: una noche es
+    la salida menos la entrada, así que del 1 de enero al 2 de enero hay una noche,
+    exactamente lo que muestra la herramienta.
+  </p>
+  <p>
+    El conteo de días laborables funciona igual: deja fuera la primera fecha y cuenta los días
+    laborables posteriores, hasta la segunda fecha incluida. Así, del viernes 2 de enero al
+    lunes 5 de enero de 2026 hay 1 día laborable, mientras que la función DIAS.LAB de Excel
+    da 2, porque cuenta ambos extremos. Sumar uno solo coincide con Excel cuando la primera
+    fecha cae entre lunes y viernes; si cae en sábado o domingo, el resultado ya es correcto.
   </p>
 
   <h2 id="un-ejemplo-resuelto-a-mano">Un ejemplo, resuelto a mano</h2>
-  <table>
+  <table class="table--text">
     <thead>
       <tr><th scope="col">Periodo</th><th scope="col">Cálculo</th><th scope="col" class="num">Días</th></tr>
     </thead>
     <tbody>
-      <tr><td>Del 1 de enero de 2026 al 13 de noviembre de 2026</td><td>Del día 1 del año al día 317</td><td class="num">316</td></tr>
-      <tr><td>El mismo periodo, sin fines de semana</td><td>45 semanas completas, más los días extra</td><td class="num">226</td></tr>
-      <tr class="point"><td>Del 1 de enero de 2026 al 1 de enero de 2027</td><td>Un año normal, no bisiesto</td><td class="num">365</td></tr>
+      <tr><td>Del 1&nbsp;de&nbsp;enero&nbsp;de&nbsp;2026 al 13&nbsp;de&nbsp;noviembre&nbsp;de&nbsp;2026</td><td>Del día 1 del año al día 317</td><td class="num">316</td></tr>
+      <tr><td>El mismo periodo, sin fines de semana</td><td>45 × 5 = 225, más 1 día extra (viernes 13 de noviembre) = 226</td><td class="num">226</td></tr>
+      <tr class="point"><td>Del 1&nbsp;de&nbsp;enero&nbsp;de&nbsp;2026 al 1&nbsp;de&nbsp;enero&nbsp;de&nbsp;2027</td><td>Comprobación: un año completo, no bisiesto</td><td class="num">365</td></tr>
     </tbody>
   </table>
 
@@ -70,25 +78,35 @@ import Base from '../../../layouts/Base.astro';
     <dt>¿Cuenta el primer día?</dt>
     <dd>
       No. Cuenta los días entre las dos fechas, así que el primer día es el día cero. Suma
-      uno al resultado si tu formulario o tu reserva cuentan ambos extremos.
+      uno al resultado si tu formulario o tu solicitud de vacaciones cuentan ambos extremos.
     </dd>
     <dt>¿Y los días festivos?</dt>
     <dd>
       El conteo de días laborables quita solo los sábados y los domingos. Los festivos varían
-      demasiado de un país y una región a otro para meterlos en una sola página, así que
+      demasiado de un país y una región a otro para incluirlos en una sola página, así que
       consulta tu calendario local para eso.
     </dd>
     <dt>¿Puede la segunda fecha ser anterior a la primera?</dt>
     <dd>Sí. La página las intercambia y cuenta el mismo periodo. El resultado siempre es positivo.</dd>
   </dl>
 
-  <p class="meta">Método: días completos de calendario entre las dos fechas, contados en el calendario UTC para que el horario de verano nunca añada ni quite un día. Página revisada por última vez el 13 de noviembre de 2026.</p>
+  <p class="meta">Método: días completos de calendario entre las dos fechas, contados en el calendario UTC para que el horario de verano nunca añada ni quite un día. Página revisada por última vez el 9 de diciembre de 2026.</p>
 
   <script>
     const sEl = document.getElementById('start');
     const eEl = document.getElementById('end');
     const wEl = document.getElementById('workdays');
     const out = document.getElementById('out');
+
+    // Date.UTC convierte los años 0-99 en 1900-1999, así que las fechas UTC se
+    // construyen con setUTCFullYear, que conserva el año que escribió el visitante.
+    function utcDate(d) {
+      const t = new Date(0);
+      t.setUTCFullYear(d.getFullYear(), d.getMonth(), d.getDate());
+      return t.getTime();
+    }
+    const pr = new Intl.PluralRules('es-ES');
+    const word = (n, one, other) => (pr.select(n) === 'one' ? one : other);
 
     function compute() {
       const s = sEl.valueAsDate;
@@ -97,19 +115,21 @@ import Base from '../../../layouts/Base.astro';
         out.innerHTML = '<p class="result-note">Elige dos fechas y el conteo aparecerá aquí.</p>';
         return;
       }
-      const a = Date.UTC(s.getFullYear(), s.getMonth(), s.getDate());
-      const b = Date.UTC(e.getFullYear(), e.getMonth(), e.getDate());
+      const a = utcDate(s);
+      const b = utcDate(e);
       const lo = Math.min(a, b);
       const hi = Math.max(a, b);
+      const swapped = b < a;
       const days = Math.round((hi - lo) / 86400000);
       const fmt = (n) => n.toLocaleString('es-ES');
+      const swapNote = swapped ? ' Las fechas se intercambiaron: la segunda fecha era anterior a la primera.' : '';
       if (!wEl.checked) {
         const weeks = Math.floor(days / 7);
         const rem = days % 7;
         out.innerHTML =
-          '<p class="result-figure">' + fmt(days) + ' días</p>' +
+          '<p class="result-figure">' + fmt(days) + ' ' + word(days, 'día', 'días') + '</p>' +
           '<p>Eso equivale a ' + fmt(weeks) + ' semana' + (weeks === 1 ? '' : 's') + ' completa' + (weeks === 1 ? '' : 's') + ' y ' + rem + ' día' + (rem === 1 ? '' : 's') + ' extra, o ' +
-          fmt(days * 24) + ' horas si estás en cuenta atrás para algo.</p>';
+          fmt(days * 24) + ' horas si estás en cuenta atrás para algo.' + swapNote + '</p>';
         return;
       }
       let work = 0;
@@ -118,9 +138,9 @@ import Base from '../../../layouts/Base.astro';
         if (dow >= 1 && dow <= 5) work += 1;
       }
       out.innerHTML =
-        '<p class="result-figure">' + fmt(work) + ' días laborables</p>' +
+        '<p class="result-figure">' + fmt(work) + ' ' + word(work, 'día laborable', 'días laborables') + '</p>' +
         '<p>El periodo completo es de ' + fmt(days) + ' días de calendario, de los cuales ' + fmt(work) +
-        ' caen entre lunes y viernes. Los días festivos no se descuentan; consulta tu calendario local para eso.</p>';
+        ' ' + word(work, 'cae', 'caen') + ' entre lunes y viernes. Los días festivos no se descuentan; consulta tu calendario local para eso.' + swapNote + '</p>';
     }
 
     document.getElementById('calc').addEventListener('click', compute);

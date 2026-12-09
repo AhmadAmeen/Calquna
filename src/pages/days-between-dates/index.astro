@@ -11,9 +11,6 @@ import Base from '../../layouts/Base.astro';
     Two dates, one subtraction. This page counts the calendar days between them, and, if you
     tick the box, only the Monday to Friday days in between.
   </p>
-    <figure class="fig fig--dates"><img src="/img/dates.webp" alt="A paper planner open at a month view, with a cup of coffee" width="1200" height="514" decoding="async"></figure>
-    <nav class="onpage" aria-label="On this page"><p class="onpage-title">On this page</p><ul><li><a href="#what-counts-as-a-day-here">What counts as a day here</a></li><li><a href="#one-example-worked-by-hand">One example, worked by hand</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></nav>
-
   <div class="sheet">
     <div class="field-grid">
       <div>
@@ -35,29 +32,39 @@ import Base from '../../layouts/Base.astro';
       <p class="result-note">Choose two dates and the count appears here.</p>
     </div>
   </div>
+    <figure class="fig fig--dates"><img src="/img/dates.webp" alt="A paper planner open at a month view, with a cup of coffee" width="1200" height="514" decoding="async"></figure>
+    <nav class="onpage" aria-label="On this page"><p class="onpage-title">On this page</p><ul><li><a href="#what-counts-as-a-day-here">What counts as a day here</a></li><li><a href="#one-example-worked-by-hand">One example, worked by hand</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></nav>
 
   <h2 id="what-counts-as-a-day-here">What counts as a day here</h2>
   <p>
     The count is the number of whole days you have to wait from the first date to reach the
     second one. It does not count the starting day itself. So 1 January to 2 January is one
-    day, not two. That is the way notice periods, rental agreements and most deadlines are
-    written, which is why this page counts that way.
+    day, not two. That is the usual convention for notice periods and many deadlines; check
+    the wording of yours, as some count both ends.
   </p>
   <p>
     If you need the count to include both the first and the last day, add one to the answer.
-    Plenty of people need it that way for hotel nights and holiday bookings, and neither way
-    is wrong, they are just different questions.
+    That fits days you are present, such as leave days, conference days or a trip counted in
+    days. Hotel nights work the other way: one night is check-out minus check-in, so
+    1 January to 2 January is one night, exactly what the tool shows.
+  </p>
+  <p>
+    The working-days count works the same way: it leaves out the first date and counts the
+    weekdays after it, up to and including the second date. So Friday 2 January to Monday
+    5 January 2026 is 1 working day, while Excel's NETWORKDAYS gives 2, because NETWORKDAYS
+    counts both ends. Adding one only matches NETWORKDAYS when the first date is a Monday to
+    Friday; when it is a Saturday or Sunday the answer is already right.
   </p>
 
   <h2 id="one-example-worked-by-hand">One example, worked by hand</h2>
-  <table>
+  <table class="table--text">
     <thead>
       <tr><th scope="col">Span</th><th scope="col">Working</th><th scope="col" class="num">Days</th></tr>
     </thead>
     <tbody>
-      <tr><td>1 January 2026 to 13 November 2026</td><td>Day 1 of the year to day 317</td><td class="num">316</td></tr>
-      <tr><td>Same span, weekends removed</td><td>45 full weeks, plus the extra days</td><td class="num">226</td></tr>
-      <tr class="point"><td>1 January 2026 to 1 January 2027</td><td>A plain non-leap year</td><td class="num">365</td></tr>
+      <tr><td>1&nbsp;January&nbsp;2026 to 13&nbsp;November&nbsp;2026</td><td>Day 1 of the year to day 317</td><td class="num">316</td></tr>
+      <tr><td>Same span, weekends removed</td><td>45 × 5 = 225, plus 1 extra day (Friday 13 November) = 226</td><td class="num">226</td></tr>
+      <tr class="point"><td>1&nbsp;January&nbsp;2026 to 1&nbsp;January&nbsp;2027</td><td>Check: a full year, not a leap year</td><td class="num">365</td></tr>
     </tbody>
   </table>
 
@@ -66,7 +73,7 @@ import Base from '../../layouts/Base.astro';
     <dt>Does it count the first day?</dt>
     <dd>
       No. It counts the days between the two dates, so the first day is day zero. Add one to
-      the answer if your form or booking counts both ends.
+      the answer if your form or leave request counts both ends.
     </dd>
     <dt>What about public holidays?</dt>
     <dd>
@@ -77,13 +84,23 @@ import Base from '../../layouts/Base.astro';
     <dd>Yes. The page just swaps them and counts the same span. The answer is always positive.</dd>
   </dl>
 
-  <p class="meta">Method: whole calendar days between the two dates, counted on the UTC calendar so daylight saving never adds or loses a day. Page last checked 13 November 2026.</p>
+  <p class="meta">Method: whole calendar days between the two dates, counted on the UTC calendar so daylight saving never adds or loses a day. Page last checked 9 December 2026.</p>
 
   <script>
     const sEl = document.getElementById('start');
     const eEl = document.getElementById('end');
     const wEl = document.getElementById('workdays');
     const out = document.getElementById('out');
+
+    // Date.UTC maps years 0-99 to 1900-1999, so build UTC dates with
+    // setUTCFullYear, which keeps the year the visitor typed.
+    function utcDate(d) {
+      const t = new Date(0);
+      t.setUTCFullYear(d.getFullYear(), d.getMonth(), d.getDate());
+      return t.getTime();
+    }
+    const pr = new Intl.PluralRules('en-GB');
+    const word = (n, one, other) => (pr.select(n) === 'one' ? one : other);
 
     function compute() {
       const s = sEl.valueAsDate;
@@ -92,19 +109,21 @@ import Base from '../../layouts/Base.astro';
         out.innerHTML = '<p class="result-note">Choose two dates and the count appears here.</p>';
         return;
       }
-      const a = Date.UTC(s.getFullYear(), s.getMonth(), s.getDate());
-      const b = Date.UTC(e.getFullYear(), e.getMonth(), e.getDate());
+      const a = utcDate(s);
+      const b = utcDate(e);
       const lo = Math.min(a, b);
       const hi = Math.max(a, b);
+      const swapped = b < a;
       const days = Math.round((hi - lo) / 86400000);
       const fmt = (n) => n.toLocaleString('en-GB');
+      const swapNote = swapped ? ' The dates were swapped: the second date was earlier than the first.' : '';
       if (!wEl.checked) {
         const weeks = Math.floor(days / 7);
         const rem = days % 7;
         out.innerHTML =
-          '<p class="result-figure">' + fmt(days) + ' days</p>' +
+          '<p class="result-figure">' + fmt(days) + ' ' + word(days, 'day', 'days') + '</p>' +
           '<p>That is ' + fmt(weeks) + ' full week' + (weeks === 1 ? '' : 's') + ' and ' + rem + ' extra day' + (rem === 1 ? '' : 's') + ', or ' +
-          fmt(days * 24) + ' hours if you are counting down to something.</p>';
+          fmt(days * 24) + ' hours if you are counting down to something.' + swapNote + '</p>';
         return;
       }
       let work = 0;
@@ -113,9 +132,9 @@ import Base from '../../layouts/Base.astro';
         if (dow >= 1 && dow <= 5) work += 1;
       }
       out.innerHTML =
-        '<p class="result-figure">' + fmt(work) + ' working days</p>' +
+        '<p class="result-figure">' + fmt(work) + ' ' + word(work, 'working day', 'working days') + '</p>' +
         '<p>The full span is ' + fmt(days) + ' calendar days, of which ' + fmt(work) +
-        ' fall on a Monday to Friday. Public holidays are not taken out, check your local calendar for those.</p>';
+        ' ' + word(work, 'falls', 'fall') + ' on a Monday to Friday. Public holidays are not taken out. Check your local calendar for those.' + swapNote + '</p>';
     }
 
     document.getElementById('calc').addEventListener('click', compute);
