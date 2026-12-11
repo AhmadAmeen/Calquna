@@ -8,19 +8,17 @@ import Base from '../../layouts/Base.astro';
 >
   <h1>Sleep calculator</h1>
   <p class="lede">
-    Sleep runs in cycles of about 90 minutes. Waking at the end of a cycle usually feels
-    easier than waking in the middle of one, even with the same total hours. Put in your wake
-    up time and this page counts backwards in cycles, adding 15 minutes to fall asleep.
+    Sleep runs in cycles of about 90 minutes. Waking at the end of a cycle can feel
+    easier than waking in the middle of one, even with the same total hours. Put in your wake-up
+    time and this page counts backwards in cycles, adding 15 minutes to fall asleep.
   </p>
-    <figure class="fig fig--health"><img src="/img/sleep.webp" alt="A calm, neatly made bedroom" width="1200" height="514" decoding="async"></figure>
-    <nav class="onpage" aria-label="On this page"><p class="onpage-title">On this page</p><ul><li><a href="#how-the-counting-works">How the counting works</a></li><li><a href="#one-example-worked-by-hand">One example, worked by hand</a></li><li><a href="#how-much-sleep-by-age">How much sleep, by age</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></nav>
 
   <div class="sheet">
     <div class="field-grid">
       <div>
         <label for="wake">I have to wake up at</label>
         <input type="text" id="wake" inputmode="numeric" placeholder="06:30" value="06:30" />
-        <p class="result-note">24 hour clock, hours and minutes.</p>
+        <p class="result-note">24 hour clock, like 06:30. 6:30 am and 6h30 work too.</p>
       </div>
     </div>
     <button class="btn btn--primary" id="calc" type="button">Count back the cycles</button>
@@ -28,13 +26,17 @@ import Base from '../../layouts/Base.astro';
       <p class="result-note">Your bedtimes appear here.</p>
     </div>
   </div>
+    <figure class="fig fig--health"><img src="/img/sleep.webp" alt="A calm, neatly made bedroom" width="1200" height="514" decoding="async"></figure>
+    <nav class="onpage" aria-label="On this page"><p class="onpage-title">On this page</p><ul><li><a href="#how-the-counting-works">How the counting works</a></li><li><a href="#one-example-worked-by-hand">One example, worked by hand</a></li><li><a href="#how-much-sleep-by-age">How much sleep, by age</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></nav>
 
   <h2 id="how-the-counting-works">How the counting works</h2>
   <p>
-    One full cycle of light sleep, deep sleep and dreaming takes about 90 minutes in most
-    adults, and a night holds four to six of them. The calculator subtracts whole cycles from
-    your wake time, then subtracts 15 more minutes, the average time people take to fall
-    asleep. Six cycles is 9 hours in bed by the clock. Five is 7 hours 45. The suggestion most
+    One full cycle of light sleep, deep sleep and dreaming takes about 90 minutes on average
+    in adults (sources give 90 to 110, and the first cycle of the night is often shorter;
+    children's cycles run shorter still), and a night holds four to six of them. The calculator
+    subtracts whole cycles from your wake time, then subtracts 15 more minutes, the average time
+    people take to fall asleep. Six cycles is 9 hours of sleep, which is 9 hours 15 in bed by
+    the clock. Five is 7 hours 30 of sleep, or 7 hours 45 in bed. The suggestion most
     people land on is five or six cycles; three or four will get you through a short night but
     you will feel it by afternoon.
   </p>
@@ -46,7 +48,7 @@ import Base from '../../layouts/Base.astro';
   </p>
 
   <h2 id="one-example-worked-by-hand">One example, worked by hand</h2>
-  <table>
+  <table class="table--text table--nowrap-ends">
     <thead>
       <tr><th scope="col">Cycles</th><th scope="col">Sleep</th><th scope="col" class="num">In bed by</th></tr>
     </thead>
@@ -56,16 +58,18 @@ import Base from '../../layouts/Base.astro';
       <tr><td>4 cycles</td><td>6 hours, plus 15 minutes to fall asleep</td><td class="num">00:15</td></tr>
     </tbody>
   </table>
-  <p>That is for a 06:30 alarm. The marked row, five cycles, is where most adults settle.</p>
+  <p>That is for a 06:30 alarm. The marked row, five cycles, is where many adults settle.
+  Teenagers: six cycles (9 hours) is the row inside your range.</p>
 
   <h2 id="how-much-sleep-by-age">How much sleep, by age</h2>
-  <table>
+  <table class="table--text">
     <thead>
       <tr><th scope="col">Age</th><th scope="col" class="num">Recommended</th></tr>
     </thead>
     <tbody>
       <tr><td>Teenagers, 13 to 17</td><td class="num">8 to 10 hours</td></tr>
-      <tr><td>Adults, 18 to 64</td><td class="num">7 to 9 hours</td></tr>
+      <tr><td>Adults, 18 to 60</td><td class="num">7 or more hours</td></tr>
+      <tr><td>Adults, 61 to 64</td><td class="num">7 to 9 hours</td></tr>
       <tr><td>Adults, 65 and over</td><td class="num">7 to 8 hours</td></tr>
     </tbody>
   </table>
@@ -96,18 +100,25 @@ import Base from '../../layouts/Base.astro';
     </dd>
   </dl>
 
-  <p class="meta">Sources: CDC sleep recommendations; sleep cycle length as described by the American Academy of Sleep Medicine. Page last checked 13 November 2026.</p>
+  <p class="meta">Sources: CDC sleep recommendations; adult sleep cycles of about 90 minutes on average (90 to 110 in the American Academy of Sleep Medicine's consumer guidance). Page last checked 10 December 2026.</p>
 
   <script>
     const wakeEl = document.getElementById('wake');
     const out = document.getElementById('out');
 
     function parseTime(v) {
-      const m = /^(\d{1,2})[:.](\d{2})$/.exec(v.trim());
+      const s = v.trim().toLowerCase().replace(/\s+/g, '');
+      const m = /^(\d{1,2})(?:[:.,h](\d{2})?)?(am|pm|a\.m\.|p\.m\.)?$/.exec(s);
       if (!m) return null;
-      const h = parseInt(m[1], 10);
-      const min = parseInt(m[2], 10);
-      if (h > 23 || min > 59) return null;
+      let h = parseInt(m[1], 10);
+      const min = m[2] ? parseInt(m[2], 10) : 0;
+      if (min > 59) return null;
+      if (m[3]) {
+        if (h < 1 || h > 12) return null;
+        const pm = m[3][0] === 'p';
+        if (pm && h !== 12) h += 12;
+        if (!pm && h === 12) h = 0;
+      } else if (h > 23) return null;
       return h * 60 + min;
     }
 
@@ -121,9 +132,14 @@ import Base from '../../layouts/Base.astro';
     function compute() {
       const wake = parseTime(wakeEl.value);
       if (wake === null) {
-        out.innerHTML = '<p class="result-note">Type the wake up time like 06:30 and the bedtimes appear here.</p>';
+        wakeEl.setAttribute('aria-invalid', 'true');
+        const looks = /^\s*\d{1,2}\s*[:.,h]\s*\d{2}/.test(wakeEl.value);
+        out.innerHTML = '<p class="result-note" role="alert">' + (looks
+          ? 'That is not a time of day: hours run 00 to 23 and minutes 00 to 59. Try 06:30.'
+          : 'Type the wake-up time like 06:30 and the bedtimes appear here.') + '</p>';
         return;
       }
+      wakeEl.removeAttribute('aria-invalid');
       const rows = [6, 5, 4, 3].map((cycles) => {
         const sleep = cycles * 90;
         const bed = wake - sleep - 15;
@@ -135,7 +151,7 @@ import Base from '../../layouts/Base.astro';
       out.innerHTML =
         '<p class="result-figure">In bed by ' + fmt(wake - 5 * 90 - 15) + '</p>' +
         '<p>That is five full cycles before a ' + fmt(wake) + ' alarm, counting 15 minutes to fall asleep. The other options:</p>' +
-        '<table><thead><tr><th scope="col">Cycles</th><th scope="col">Sleep</th><th scope="col" class="num">In bed by</th></tr></thead><tbody>' + rows + '</tbody></table>';
+        '<table class="table--text table--nowrap-ends"><thead><tr><th scope="col">Cycles</th><th scope="col">Sleep</th><th scope="col" class="num">In bed by</th></tr></thead><tbody>' + rows + '</tbody></table>';
     }
 
     document.getElementById('calc').addEventListener('click', compute);

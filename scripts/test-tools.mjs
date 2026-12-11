@@ -106,6 +106,27 @@ check('due', await page.$eval('#out', (e) => e.textContent), '8 November 2026');
 await page.goto('http://localhost:8931/sleep-calculator/', { waitUntil: 'networkidle0' });
 await new Promise((r) => setTimeout(r, 300));
 check('sleep', await page.$eval('#out', (e) => e.textContent), 'In bed by 22:45');
+// Sleep lenient entry: 6:30 pm is 18:30 -> 5 cycles back is 10:45
+await page.evaluate(() => {
+  document.getElementById('wake').value = '6:30 pm';
+  document.getElementById('calc').click();
+});
+await new Promise((r) => setTimeout(r, 300));
+check('sleep pm', await page.$eval('#out', (e) => e.textContent), 'In bed by 10:45');
+// Sleep lenient entry: 6h30 is 06:30 -> in bed by 22:45
+await page.evaluate(() => {
+  document.getElementById('wake').value = '6h30';
+  document.getElementById('calc').click();
+});
+await new Promise((r) => setTimeout(r, 300));
+check('sleep 6h30', await page.$eval('#out', (e) => e.textContent), 'In bed by 22:45');
+// Sleep invalid entry: 25:00 -> honest error, no bedtime
+await page.evaluate(() => {
+  document.getElementById('wake').value = '25:00';
+  document.getElementById('calc').click();
+});
+await new Promise((r) => setTimeout(r, 300));
+check('sleep invalid', await page.$eval('#out', (e) => e.textContent), 'hours run 00 to 23');
 
 // Word counter
 await page.goto('http://localhost:8931/word-counter/', { waitUntil: 'networkidle0' });

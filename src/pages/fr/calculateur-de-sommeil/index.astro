@@ -13,19 +13,17 @@ import Base from '../../../layouts/Base.astro';
   <h1>Calculateur de sommeil</h1>
   <p class="lede">
     Le sommeil fonctionne par cycles d’environ 90 minutes. Se réveiller à la fin d’un cycle
-    est en général plus facile qu’en plein milieu, même avec le même nombre total d’heures.
+    peut être plus facile qu’en plein milieu, même avec le même nombre total d’heures.
     Indiquez votre heure de réveil et cette page compte à rebours en cycles, en ajoutant 15
     minutes pour vous endormir.
   </p>
-    <figure class="fig fig--health"><img src="/img/sleep.webp" alt="Une chambre calme au lit soigneusement fait" width="1200" height="514" decoding="async"></figure>
-    <nav class="onpage" aria-label="Sur cette page"><p class="onpage-title">Sur cette page</p><ul><li><a href="#comment-le-calcul-fonctionne">Comment le calcul fonctionne</a></li><li><a href="#un-exemple-calcule-a-la-main">Un exemple, calculé à la main</a></li><li><a href="#combien-de-sommeil-selon-lage">Combien de sommeil, selon l’âge</a></li><li><a href="#questions-frequentes">Questions fréquentes</a></li></ul></nav>
 
   <div class="sheet">
     <div class="field-grid">
       <div>
         <label for="wake">Je dois me lever à</label>
         <input type="text" id="wake" inputmode="numeric" placeholder="06:30" value="06:30" />
-        <p class="result-note">Horloge de 24 heures, heures et minutes.</p>
+        <p class="result-note">Horloge de 24 heures, par exemple 06:30. 6h30 fonctionne aussi.</p>
       </div>
     </div>
     <button class="btn btn--primary" id="calc" type="button">Compter les cycles à rebours</button>
@@ -33,29 +31,33 @@ import Base from '../../../layouts/Base.astro';
       <p class="result-note">Vos heures de coucher s’affichent ici.</p>
     </div>
   </div>
+    <figure class="fig fig--health"><img src="/img/sleep.webp" alt="Une chambre calme au lit soigneusement fait" width="1200" height="514" decoding="async"></figure>
+    <nav class="onpage" aria-label="Sur cette page"><p class="onpage-title">Sur cette page</p><ul><li><a href="#comment-le-calcul-fonctionne">Comment le calcul fonctionne</a></li><li><a href="#un-exemple-calcule-a-la-main">Un exemple, calculé à la main</a></li><li><a href="#combien-de-sommeil-selon-lage">Combien de sommeil, selon l’âge</a></li><li><a href="#questions-frequentes">Questions fréquentes</a></li></ul></nav>
 
   <h2 id="comment-le-calcul-fonctionne">Comment le calcul fonctionne</h2>
   <p>
     Un cycle complet de sommeil léger, de sommeil profond et de rêves dure environ 90 minutes
-    chez la plupart des adultes, et une nuit en compte quatre à six. Le calculateur retire des
-    cycles entiers de votre heure de réveil, puis retire encore 15 minutes, le temps moyen que
-    les gens mettent à s’endormir. Six cycles font 9 heures au lit à l’horloge. Cinq cycles
-    font 7 heures 45. Le choix sur lequel la plupart des gens finissent par s’arrêter est cinq
-    ou six cycles ; trois ou quatre vous feront tenir le coup après une courte nuit, mais vous
-    le sentirez dès l’après-midi.
+    en moyenne chez les adultes (les sources donnent 90 à 110, et le premier cycle de la nuit
+    est souvent plus court ; les cycles des enfants sont encore plus courts), et une nuit en
+    compte quatre à six. Le calculateur retire des cycles entiers de votre heure de réveil,
+    puis retire encore 15 minutes, le temps moyen que les gens mettent à s’endormir. Six
+    cycles font 9 heures de sommeil, soit 9 heures 15 au lit à l’horloge. Cinq cycles font
+    7 heures 30 de sommeil, soit 7 heures 45 au lit. Le choix sur lequel la plupart des gens
+    finissent par s’arrêter est cinq ou six cycles ; trois ou quatre vous feront tenir le coup
+    après une courte nuit, mais vous le sentirez dès l’après-midi.
   </p>
   <p>
     Les cycles sont des moyennes, pas des horaires de train. Les vôtres peuvent durer 80 ou
     100 minutes, et le stress, l’alcool, un nouveau-né ou un café tardif les déplacent. Prenez
     les heures ici comme une bonne première estimation, essayez-en une pendant une semaine, et
     décalez-la de 15 minutes dans un sens ou dans l’autre pour trouver ce qui convient à votre
-    propre tête.
+    propre rythme.
   </p>
 
   <h2 id="un-exemple-calcule-a-la-main">Un exemple, calculé à la main</h2>
-  <table>
+  <table class="table--text table--nowrap-ends">
     <thead>
-      <tr><th scope="col">Cycles</th><th scope="col">Sommeil</th><th scope="col" class="num">Au lit pour</th></tr>
+      <tr><th scope="col">Cycles</th><th scope="col">Sommeil</th><th scope="col" class="num">Au lit avant</th></tr>
     </thead>
     <tbody>
       <tr><td>6 cycles</td><td>9 heures, plus 15 minutes pour s’endormir</td><td class="num">21:15</td></tr>
@@ -63,24 +65,27 @@ import Base from '../../../layouts/Base.astro';
       <tr><td>4 cycles</td><td>6 heures, plus 15 minutes pour s’endormir</td><td class="num">00:15</td></tr>
     </tbody>
   </table>
-  <p>C’est pour un réveil à 06:30. La ligne marquée, cinq cycles, est celle où la plupart des adultes finissent par s’arrêter.</p>
+  <p>C’est pour un réveil à 06:30. La ligne marquée, cinq cycles, est celle où beaucoup
+  d’adultes finissent par s’arrêter. Adolescents : six cycles (9 heures) est la ligne dans
+  votre fourchette.</p>
 
   <h2 id="combien-de-sommeil-selon-lage">Combien de sommeil, selon l’âge</h2>
-  <table>
+  <table class="table--text">
     <thead>
       <tr><th scope="col">Âge</th><th scope="col" class="num">Recommandé</th></tr>
     </thead>
     <tbody>
       <tr><td>Adolescents, 13 à 17 ans</td><td class="num">8 à 10 heures</td></tr>
-      <tr><td>Adultes, 18 à 64 ans</td><td class="num">7 à 9 heures</td></tr>
+      <tr><td>Adultes, 18 à 60 ans</td><td class="num">7 heures ou plus</td></tr>
+      <tr><td>Adultes, 61 à 64 ans</td><td class="num">7 à 9 heures</td></tr>
       <tr><td>Adultes, 65 ans et plus</td><td class="num">7 à 8 heures</td></tr>
     </tbody>
   </table>
   <p>
-    Ces fourchettes sont celles des CDC, qui résument l’American Academy of Sleep Medicine et
-    la Sleep Research Society. Avoir besoin d’un réveil pour émerger, et s’endormir en
-    quelques minutes dès qu’on s’assoit le soir, sont deux signes que la nuit est trop courte,
-    quoi que dise le tableau.
+    Ces fourchettes sont celles des CDC, qui résument l’Académie américaine de médecine du
+    sommeil et la Société de recherche sur le sommeil. Avoir besoin d’un réveil pour émerger, et
+    s’endormir en quelques minutes dès qu’on s’assoit le soir, sont deux signes que la nuit est
+    trop courte, quoi que dise le tableau.
   </p>
 
   <h2 id="questions-frequentes">Questions fréquentes</h2>
@@ -107,18 +112,25 @@ import Base from '../../../layouts/Base.astro';
     </dd>
   </dl>
 
-  <p class="meta">Sources : recommandations de sommeil des CDC ; durée du cycle de sommeil telle que décrite par l’American Academy of Sleep Medicine. Page vérifiée le 13 novembre 2026.</p>
+  <p class="meta">Sources : recommandations de sommeil des CDC ; cycles de sommeil d’environ 90 minutes en moyenne chez les adultes (90 à 110 selon le guide grand public de l’Académie américaine de médecine du sommeil). Page vérifiée pour la dernière fois le 10 décembre 2026.</p>
 
   <script>
     const wakeEl = document.getElementById('wake');
     const out = document.getElementById('out');
 
     function parseTime(v) {
-      const m = /^(\d{1,2})[:.](\d{2})$/.exec(v.trim());
+      const s = v.trim().toLowerCase().replace(/\s+/g, '');
+      const m = /^(\d{1,2})(?:[:.,h](\d{2})?)?(am|pm|a\.m\.|p\.m\.)?$/.exec(s);
       if (!m) return null;
-      const h = parseInt(m[1], 10);
-      const min = parseInt(m[2], 10);
-      if (h > 23 || min > 59) return null;
+      let h = parseInt(m[1], 10);
+      const min = m[2] ? parseInt(m[2], 10) : 0;
+      if (min > 59) return null;
+      if (m[3]) {
+        if (h < 1 || h > 12) return null;
+        const pm = m[3][0] === 'p';
+        if (pm && h !== 12) h += 12;
+        if (!pm && h === 12) h = 0;
+      } else if (h > 23) return null;
       return h * 60 + min;
     }
 
@@ -132,9 +144,14 @@ import Base from '../../../layouts/Base.astro';
     function compute() {
       const wake = parseTime(wakeEl.value);
       if (wake === null) {
-        out.innerHTML = '<p class="result-note">Saisissez l’heure de réveil, par exemple 06:30, et les heures de coucher s’affichent ici.</p>';
+        wakeEl.setAttribute('aria-invalid', 'true');
+        const looks = /^\s*\d{1,2}\s*[:.,h]\s*\d{2}/.test(wakeEl.value);
+        out.innerHTML = '<p class="result-note" role="alert">' + (looks
+          ? 'Ce n’est pas une heure de la journée : les heures vont de 00 à 23 et les minutes de 00 à 59. Essayez 06:30.'
+          : 'Saisissez l’heure de réveil, par exemple 06:30, et les heures de coucher s’affichent ici.') + '</p>';
         return;
       }
+      wakeEl.removeAttribute('aria-invalid');
       const rows = [6, 5, 4, 3].map((cycles) => {
         const sleep = cycles * 90;
         const bed = wake - sleep - 15;
@@ -144,9 +161,9 @@ import Base from '../../../layouts/Base.astro';
         return '<tr' + cls + '><td>' + cycles + ' cycles</td><td>' + hh + ' heures' + (mm ? ' ' + mm + ' minutes' : '') + ' de sommeil</td><td class="num">' + fmt(bed) + '</td></tr>';
       }).join('');
       out.innerHTML =
-        '<p class="result-figure">Au lit pour ' + fmt(wake - 5 * 90 - 15) + '</p>' +
+        '<p class="result-figure">Au lit avant ' + fmt(wake - 5 * 90 - 15) + '</p>' +
         '<p>Cela fait cinq cycles complets avant un réveil à ' + fmt(wake) + ', en comptant 15 minutes pour s’endormir. Les autres possibilités :</p>' +
-        '<table><thead><tr><th scope="col">Cycles</th><th scope="col">Sommeil</th><th scope="col" class="num">Au lit pour</th></tr></thead><tbody>' + rows + '</tbody></table>';
+        '<table class="table--text table--nowrap-ends"><thead><tr><th scope="col">Cycles</th><th scope="col">Sommeil</th><th scope="col" class="num">Au lit avant</th></tr></thead><tbody>' + rows + '</tbody></table>';
     }
 
     document.getElementById('calc').addEventListener('click', compute);
