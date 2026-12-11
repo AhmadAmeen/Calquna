@@ -91,6 +91,14 @@ await page.type('#cm', '175');
 await page.click('#calc');
 await new Promise((r) => setTimeout(r, 300));
 check('bmi', await page.$eval('#out', (e) => e.textContent), 'BMI 22.9');
+// BMI boundary: 76.5 kg, 175 cm -> shows 25.0, band must say overweight
+await page.evaluate(() => { document.getElementById('kg').value = '76.5'; document.getElementById('calc').click(); });
+await new Promise((r) => setTimeout(r, 300));
+check('bmi boundary band', await page.$eval('#out', (e) => e.textContent), 'BMI 25.0That puts you in the overweight band');
+// BMI absurd input must be rejected, not answered
+await page.evaluate(() => { document.getElementById('kg').value = '1'; document.getElementById('cm').value = '300'; document.getElementById('calc').click(); });
+await new Promise((r) => setTimeout(r, 300));
+check('bmi absurd rejected', await page.$eval('#out', (e) => e.textContent), 'outside what this calculator is built for');
 
 // Due date: LMP 1 Feb 2026 -> due around 8 November 2026
 await page.goto('http://localhost:8931/due-date-calculator/', { waitUntil: 'networkidle0' });

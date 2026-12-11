@@ -17,8 +17,6 @@ import Base from '../../../layouts/Base.astro';
     franjas. Es un punto de partida para hablar con un médico, no un diagnóstico, y esta
     página lo trata como tal.
   </p>
-    <figure class="fig fig--health"><img src="/img/bmi.webp" alt="Una persona levantando una barra en un gimnasio" width="1200" height="514" decoding="async"></figure>
-    <nav class="onpage" aria-label="En esta página"><p class="onpage-title">En esta página</p><ul><li><a href="#la-formula-y-las-franjas">La fórmula y las franjas</a></li><li><a href="#un-ejemplo-calculado-a-mano">Un ejemplo, calculado a mano</a></li><li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li></ul></nav>
 
   <div class="sheet">
     <div class="field-grid">
@@ -31,13 +29,13 @@ import Base from '../../../layouts/Base.astro';
       </div>
       <div id="metric-fields">
         <label for="kg">Peso (kg)</label>
-        <input type="number" id="kg" inputmode="decimal" min="20" max="500" step="0.1" placeholder="70" />
+        <input type="number" id="kg" inputmode="decimal" min="25" max="500" step="0.1" placeholder="70" />
         <label for="cm" style="margin-top:0.75rem;">Altura (cm)</label>
-        <input type="number" id="cm" inputmode="decimal" min="80" max="250" step="0.5" placeholder="175" />
+        <input type="number" id="cm" inputmode="decimal" min="100" max="250" step="0.5" placeholder="175" />
       </div>
       <div id="imperial-fields" hidden>
         <label for="lb">Peso (lb)</label>
-        <input type="number" id="lb" inputmode="decimal" min="45" max="1100" step="0.5" placeholder="154" />
+        <input type="number" id="lb" inputmode="decimal" min="55" max="1100" step="0.5" placeholder="154" />
         <label for="ft" style="margin-top:0.75rem;">Altura (pies)</label>
         <input type="number" id="ft" inputmode="numeric" min="2" max="8" step="1" placeholder="5" />
         <label for="inch" style="margin-top:0.75rem;">Altura (pulgadas)</label>
@@ -48,7 +46,7 @@ import Base from '../../../layouts/Base.astro';
     <div id="out" aria-live="polite" style="margin-top:1.5rem;">
       <p class="result-note">Introduce tu altura y tu peso y el resultado aparece aquí.</p>
     </div>
-    <p class="result-note">
+    <p>
       Esto es información general, no consejo médico. El IMC no mide la grasa corporal, el
       músculo ni dónde se acumula la grasa, y da resultados engañosos en deportistas, personas
       mayores, niños y durante el embarazo. Si el resultado te preocupa, llévalo a un médico,
@@ -56,33 +54,38 @@ import Base from '../../../layouts/Base.astro';
     </p>
   </div>
 
+    <figure class="fig fig--health"><img src="/img/bmi.webp" alt="Una persona levantando una barra en un gimnasio" width="1200" height="514" decoding="async"><figcaption>El músculo pesa más que la grasa, y esa es una de las razones por las que el IMC engaña en quienes levantan pesas.</figcaption></figure>
+    <nav class="onpage" aria-label="En esta página"><p class="onpage-title">En esta página</p><ul><li><a href="#la-formula-y-las-franjas">La fórmula y las franjas</a></li><li><a href="#un-ejemplo-calculado-a-mano">Un ejemplo, calculado a mano</a></li><li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li></ul></nav>
+
   <h2 id="la-formula-y-las-franjas">La fórmula y las franjas</h2>
   <p>
     IMC = peso en kilos dividido entre la altura en metros al cuadrado. Con libras y pulgadas
-    la misma idea lleva un factor de conversión: IMC = 703 × libras ÷ pulgadas². Las franjas
+    la misma idea lleva un factor de conversión: IMC = 703 (redondeado desde 703,07) × libras ÷ pulgadas². Las franjas
     de abajo son los intervalos de la Organización Mundial de la Salud para adultos, los
-    mismos que usan los CDC.
+    mismos que usan el NHS británico y los CDC.
   </p>
-  <table>
+  <table class="table--text table--nowrap-first">
     <thead>
-      <tr><th scope="col">Franja</th><th scope="col">Qué suele significar</th><th scope="col" class="num">IMC</th></tr>
+      <tr><th scope="col" class="num">IMC</th><th scope="col">Franja</th><th scope="col">Qué suele significar</th></tr>
     </thead>
     <tbody>
-      <tr><td>Peso bajo</td><td>Por debajo del rango asociado al menor riesgo para la salud</td><td class="num">menos de 18,5</td></tr>
-      <tr><td>Peso saludable</td><td>El rango de referencia para la mayoría de los adultos</td><td class="num">18,5 a 24,9</td></tr>
-      <tr><td>Sobrepeso</td><td>El riesgo de enfermedades relacionadas con el peso empieza a subir</td><td class="num">25,0 a 29,9</td></tr>
-      <tr><td>Obesidad</td><td>El riesgo es claramente mayor, merece una conversación con el médico</td><td class="num">30,0 o más</td></tr>
+      <tr><td class="num">Menos de 18,5</td><td>Peso bajo</td><td>Por debajo del rango asociado al menor riesgo para la salud</td></tr>
+      <tr><td class="num">18,5 a 24,9</td><td>Peso saludable</td><td>El rango de referencia para la mayoría de los adultos</td></tr>
+      <tr><td class="num">25,0 a 29,9</td><td>Sobrepeso</td><td>El riesgo de enfermedades relacionadas con el peso empieza a subir</td></tr>
+      <tr><td class="num">30,0 o más</td><td>Obesidad</td><td>El riesgo es claramente mayor, merece una conversación con el médico</td></tr>
     </tbody>
   </table>
+  <p>Los médicos dividen el 30 o más en clases: de 30 a 34,9, de 35 a 39,9 y 40 o más.</p>
 
   <h2 id="un-ejemplo-calculado-a-mano">Un ejemplo, calculado a mano</h2>
   <p>
     Una persona que pesa 70 kg y mide 175 cm. La altura en metros es 1,75, y 1,75 al cuadrado
     es 3,0625. Al dividir 70 entre 3,0625 se obtiene 22,86, que se redondea a <strong>22,9</strong>,
     dentro de la franja saludable. Para esa altura, la franja saludable empieza en
-    18,5 × 3,0625 = 56,7 kg y termina en 24,9 × 3,0625 = 76,3 kg. En unidades imperiales, la
-    misma persona, 154 lb y 5 pies 9 pulgadas (69 pulgadas), da 703 × 154 ÷ 4.761 = 22,7. La
-    pequeña diferencia es redondeo en la conversión, nada más.
+    18,5 × 3,0625 = 56,7 kg y termina en 24,9 × 3,0625 = 76,3 kg. Una persona de tamaño parecido, de 154 lb y 5 pies 9 pulgadas (69 pulgadas), da
+    703 × 154 ÷ 4.761 = 22,7. Es algo menor que el 22,86 del ejemplo métrico porque 154 lb son
+    69,9 kg y 69 pulgadas son 175,3 cm, no exactamente 70 kg y 175 cm. La diferencia viene de
+    redondear a libras y pulgadas enteras, no de la fórmula.
   </p>
 
   <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
@@ -96,10 +99,14 @@ import Base from '../../../layouts/Base.astro';
     </dd>
     <dt>¿El rango saludable es el mismo para todo el mundo?</dt>
     <dd>
-      No. Las franjas de la OMS están pensadas para adultos de origen europeo. Varios organismos
-      de salud usan puntos de actuación más bajos, 23 y 27,5, para personas de origen sudasiático,
-      chino y algunos otros, porque el riesgo aumenta antes. En los niños se usan percentiles
-      por edad y sexo, y esta calculadora no está hecha para ellos.
+      No. Las franjas de la OMS son internacionales, pero hay investigaciones que muestran que,
+      en algunos grupos, el riesgo para la salud empieza con un IMC más bajo. El NHS británico y
+      el NICE usan umbrales más bajos para adultos de origen sudasiático, chino, de otros países
+      de Asia, de Oriente Medio, africano o afrocaribeño: un IMC de 23 a 27,4 cuenta como
+      sobrepeso y de 27,5 o más como obesidad. Esta calculadora muestra las franjas estándar de
+      la OMS; si te incluyes en alguno de estos grupos, lee tu resultado teniendo en cuenta esas
+      cifras y pregunta a un médico qué significan para ti. En los niños se usan percentiles por
+      edad y sexo, y esta calculadora no está hecha para ellos.
     </dd>
     <dt>¿Cuánto debería pesar para mi altura?</dt>
     <dd>
@@ -109,7 +116,7 @@ import Base from '../../../layouts/Base.astro';
     </dd>
   </dl>
 
-  <p class="meta">Fuentes: clasificación del IMC de la Organización Mundial de la Salud; categorías de IMC para adultos de los CDC. Página revisada por última vez el 13 de noviembre de 2026.</p>
+  <p class="meta">Fuentes: clasificación del IMC de la Organización Mundial de la Salud; categorías de IMC para adultos de los CDC; NHS, sobrepeso y obesidad en adultos; guía NG246 del NICE. Página revisada por última vez el 11 de diciembre de 2026.</p>
 
   <script>
     const unit = document.getElementById('unit');
@@ -130,36 +137,59 @@ import Base from '../../../layouts/Base.astro';
       return 'en la franja de obesidad';
     }
 
+    function num(id) {
+      const raw = document.getElementById(id).value.trim();
+      if (!/^\d+(\.\d+)?$/.test(raw)) return NaN;
+      return parseFloat(raw);
+    }
+    function fail(msg, ids) {
+      for (const id of ['kg', 'cm', 'lb', 'ft', 'inch']) document.getElementById(id).removeAttribute('aria-invalid');
+      for (const id of ids) document.getElementById(id).setAttribute('aria-invalid', 'true');
+      out.innerHTML = '<p role="alert">' + msg + '</p>';
+    }
+
     function compute() {
       let kg, m;
       if (unit.value === 'metric') {
-        kg = parseFloat(document.getElementById('kg').value);
-        const cm = parseFloat(document.getElementById('cm').value);
+        kg = num('kg');
+        const cm = num('cm');
+        if (isNaN(kg) || isNaN(cm)) { fail('Introduce tu altura y tu peso y el resultado aparece aquí.', []); return; }
+        if (cm < 100 || cm > 250) { fail('Esa altura está fuera del rango para el que está hecha esta calculadora (de 100 a 250 cm). Comprueba que has escrito centímetros, por ejemplo 175 y no 1,75.', ['cm']); return; }
+        if (kg < 25 || kg > 500) { fail('Ese peso está fuera del rango para el que está hecha esta calculadora (de 25 a 500 kg). Comprueba el número e inténtalo de nuevo.', ['kg']); return; }
         m = cm / 100;
       } else {
-        const lb = parseFloat(document.getElementById('lb').value);
-        const ft = parseFloat(document.getElementById('ft').value) || 0;
-        const inch = parseFloat(document.getElementById('inch').value) || 0;
+        const lb = num('lb');
+        const ft = num('ft');
+        const inchRaw = document.getElementById('inch').value.trim();
+        const inch = inchRaw === '' ? 0 : num('inch');
+        if (isNaN(lb) || isNaN(ft) || isNaN(inch)) { fail('Introduce tu altura y tu peso y el resultado aparece aquí.', []); return; }
+        const totalIn = ft * 12 + inch;
+        if (inch >= 12 || totalIn < 39 || totalIn > 98) { fail('Esa altura está fuera del rango para el que está hecha esta calculadora (de 3 pies 3 pulgadas a 8 pies 2 pulgadas, con menos de 12 pulgadas). Comprueba los pies y las pulgadas e inténtalo de nuevo.', ['ft', 'inch']); return; }
+        if (lb < 55 || lb > 1100) { fail('Ese peso está fuera del rango para el que está hecha esta calculadora (de 55 a 1.100 lb). Comprueba el número e inténtalo de nuevo.', ['lb']); return; }
         kg = lb * 0.45359237;
-        m = (ft * 12 + inch) * 0.0254;
-      }
-      if (!kg || !m || kg <= 0 || m <= 0) {
-        out.innerHTML = '<p class="result-note">Introduce tu altura y tu peso y el resultado aparece aquí.</p>';
-        return;
+        m = totalIn * 0.0254;
       }
       const bmi = kg / (m * m);
+      if (bmi < 10 || bmi > 100) { fail('Esos números dan un IMC fuera del rango para el que está hecha esta calculadora, así que probablemente uno es un error de tecleo. Comprueba tu altura y tu peso e inténtalo de nuevo.', []); return; }
+      for (const id of ['kg', 'cm', 'lb', 'ft', 'inch']) document.getElementById(id).removeAttribute('aria-invalid');
+      const shown = Math.round(bmi * 10) / 10;
       const lo = 18.5 * m * m;
       const hi = 24.9 * m * m;
       const fmt = (n, d) => n.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
       let rangeText;
       if (unit.value === 'metric') {
-        rangeText = 'Para tu altura, el rango de peso saludable es de unos ' + fmt(lo, 1) + ' kg a ' + fmt(hi, 1) + ' kg.';
+        rangeText = 'Para tu altura, el rango de peso saludable es de unos {lo} kg a {hi} kg.'.replace('{lo}', fmt(lo, 1)).replace('{hi}', fmt(hi, 1));
       } else {
-        rangeText = 'Para tu altura, el rango de peso saludable es de unas ' + fmt(lo / 0.45359237, 0) + ' lb a ' + fmt(hi / 0.45359237, 0) + ' lb.';
+        rangeText = 'Para tu altura, el rango de peso saludable es de unas {lo} lb a {hi} lb.'.replace('{lo}', fmt(Math.ceil(lo / 0.45359237), 0)).replace('{hi}', fmt(Math.floor(hi / 0.45359237), 0));
       }
+      let extra = '';
+      if (shown >= 23) extra += '<p>Si tu origen familiar es sudasiático, chino, de otros países de Asia, de Oriente Medio, africano o afrocaribeño, el NHS cuenta de 23 a 27,4 como sobrepeso y 27,5 o más como obesidad. Mira las preguntas frecuentes de abajo.</p>';
+      if (shown < 18.5) extra += '<p>Un IMC inferior a 18,5 puede tener muchas causas, y algunas requieren atención. Si has perdido peso sin querer, o la comida y el peso ocupan más espacio en tu cabeza del que quisieras, habla con un médico.</p>';
+      if (shown < 16) extra += '<p>Un IMC así de bajo puede ser señal de desnutrición grave. Habla pronto con un médico.</p>';
       out.innerHTML =
-        '<p class="result-figure">IMC ' + fmt(bmi, 1) + '</p>' +
-        '<p>Eso te sitúa ' + band(bmi) + ' en la escala de la OMS para adultos. ' + rangeText + '</p>' +
+        '<p class="result-figure">IMC ' + fmt(shown, 1) + '</p>' +
+        '<p>' + 'Eso te sitúa {band} en la escala de la OMS para adultos. {range}'.replace('{band}', band(shown)).replace('{range}', rangeText) + '</p>' +
+        extra +
         '<p class="result-note">Una sola cifra es una clasificación aproximada, no un veredicto sobre tu salud. El músculo, el perímetro de cintura, la edad y el origen cambian lo que significa.</p>';
     }
 
