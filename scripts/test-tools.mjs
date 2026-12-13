@@ -100,15 +100,41 @@ await page.evaluate(() => { document.getElementById('kg').value = '1'; document.
 await new Promise((r) => setTimeout(r, 300));
 check('bmi absurd rejected', await page.$eval('#out', (e) => e.textContent), 'outside what this calculator is built for');
 
-// Due date: LMP 1 Feb 2026 -> due around 8 November 2026
+// Due date: LMP 84 days ago, cycle 28 -> 12 weeks 0 days, due in 196 days
 await page.goto('http://localhost:8931/due-date-calculator/', { waitUntil: 'networkidle0' });
-await page.evaluate(() => {
+const dueLmp = new Date(Date.now() - 84 * 86400000).toISOString().slice(0, 10);
+const dueExpected = new Date(Date.now() + 196 * 86400000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+await page.evaluate((v) => {
   const l = document.getElementById('lmp');
-  l.value = '2026-02-01';
+  l.value = v;
   l.dispatchEvent(new Event('change', { bubbles: true }));
+}, dueLmp);
+await new Promise((r) => setTimeout(r, 300));
+check('due', await page.$eval('#out', (e) => e.textContent), 'Due around ' + dueExpected + 'Today you are 12 weeks and 0 days pregnant');
+// Due cycle 35: LMP 273 days ago -> adjusted 38 weeks 0 days, not 39
+const due35Lmp = new Date(Date.now() - 273 * 86400000).toISOString().slice(0, 10);
+await page.evaluate((v) => {
+  document.getElementById('lmp').value = v;
+  document.getElementById('cycle').value = '35';
+  document.getElementById('calc').click();
+}, due35Lmp);
+await new Promise((r) => setTimeout(r, 300));
+check('due cycle35 weeks', await page.$eval('#out', (e) => e.textContent), 'Allowing for your 35 day cycle, today you are 38 weeks and 0 days pregnant');
+// Due future LMP and out-of-range cycle are honest errors, no dates
+await page.evaluate(() => {
+  document.getElementById('lmp').value = '2099-01-01';
+  document.getElementById('cycle').value = '28';
+  document.getElementById('calc').click();
 });
 await new Promise((r) => setTimeout(r, 300));
-check('due', await page.$eval('#out', (e) => e.textContent), '8 November 2026');
+check('due future rejected', await page.$eval('#out', (e) => e.textContent), 'That date is in the future');
+await page.evaluate((v) => {
+  document.getElementById('lmp').value = v;
+  document.getElementById('cycle').value = '60';
+  document.getElementById('calc').click();
+}, dueLmp);
+await new Promise((r) => setTimeout(r, 300));
+check('due cycle60 rejected', await page.$eval('#out', (e) => e.textContent), 'Cycle length should be between 20 and 45 days');
 
 // Sleep: wake 06:30 -> in bed by 22:45
 await page.goto('http://localhost:8931/sleep-calculator/', { waitUntil: 'networkidle0' });

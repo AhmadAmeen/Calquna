@@ -8,7 +8,7 @@ import Base from '../../../layouts/Base.astro';
   altEs="/es/calculadora-de-embarazo/"
   altFr="/fr/calculateur-date-accouchement/"
   title="Calculateur de date d’accouchement : date prévue d’accouchement et où vous en êtes"
-  description="Estimez votre date prévue d’accouchement (DPA) à partir du premier jour de vos dernières règles, et voyez où vous en êtes aujourd’hui, en semaines de grossesse et en semaines d’aménorrhée. La règle de Naegele, imprimée sur la page."
+  description="Estimez votre date prévue d’accouchement (DPA) à partir du premier jour de vos dernières règles, et voyez où vous en êtes aujourd’hui, en semaines de grossesse et en semaines d’aménorrhée. 280 jours depuis les dernières règles, calcul imprimé sur la page."
 >
   <h1>Calculateur de date d’accouchement</h1>
   <p class="lede">
@@ -16,9 +16,6 @@ import Base from '../../../layouts/Base.astro';
     d’accouchement, où vous en êtes aujourd’hui, et la date à laquelle chaque trimestre
     bascule. Toutes les dates ici sont des estimations, et la page explique pourquoi plus bas.
   </p>
-    <figure class="fig fig--health"><img src="/img/due.webp" alt="Un bébé avec un chapeau de soleil dans une bouée" width="1200" height="514" decoding="async"></figure>
-    <nav class="onpage" aria-label="Sur cette page"><p class="onpage-title">Sur cette page</p><ul><li><a href="#comment-lestimation-est-faite">Comment l’estimation est faite</a></li><li><a href="#un-exemple-calcule-a-la-main">Un exemple, calculé à la main</a></li><li><a href="#questions-frequentes">Questions fréquentes</a></li></ul></nav>
-
   <div class="sheet">
     <div class="field-grid">
       <div>
@@ -42,42 +39,52 @@ import Base from '../../../layouts/Base.astro';
     </p>
   </div>
 
+    <figure class="fig fig--health"><img src="/img/due.webp" alt="Un bébé avec des lunettes de soleil dans une bouée" width="1200" height="514" decoding="async"><figcaption>La plupart des bébés arrivent dans les deux semaines qui entourent la date prévue.</figcaption></figure>
+    <nav class="onpage" aria-label="Sur cette page"><p class="onpage-title">Sur cette page</p><ul><li><a href="#comment-lestimation-est-faite">Comment l’estimation est faite</a></li><li><a href="#un-exemple-calcule-a-la-main">Un exemple, calculé à la main</a></li><li><a href="#questions-frequentes">Questions fréquentes</a></li></ul></nav>
+
   <h2 id="comment-lestimation-est-faite">Comment l’estimation est faite</h2>
   <p>
-    La méthode standard est la règle de Naegele, qui remonte au XIXe siècle et reste le
-    premier calcul fait dans la plupart des cabinets : prenez le premier jour des dernières
-    règles, ajoutez sept jours, retirez trois mois, ajoutez un an. Cela revient à ajouter 280
-    jours, soit 40 semaines. La règle suppose un cycle de 28 jours avec une ovulation au jour
-    14. Si votre cycle est plus long ou plus court, cette page décale la date de la
-    différence, parce que l’ovulation suit en général le cycle.
+    La méthode classique est la règle de Naegele, du XIXe siècle et toujours très utilisée :
+    on prend le premier jour des dernières règles, on ajoute sept jours, on retire trois
+    mois et on ajoute un an. Elle donne une date située 280 à 283 jours après le début des
+    règles, selon la longueur des mois. Cette page ajoute exactement 280 jours
+    (40 semaines) : la date prévue tombe donc toujours à 40 SA + 0 jour et le compte des
+    semaines concorde avec elle. Les deux dates peuvent différer de trois jours au plus.
+    Toutes deux supposent un cycle de 28 jours avec une ovulation au 14e jour. Si votre
+    cycle est plus long ou plus court, cette page décale la date de la différence, car
+    l’ovulation suit en général le cycle, et le compte des semaines se décale avec elle.
   </p>
   <p>
-    Les semaines sont comptées à partir des dernières règles, pas à partir de la conception.
-    C’est pour cela qu’on parle de deux semaines de grossesse au moment de la conception et de
-    quatre semaines le jour où les règles n’arrivent pas. En France, les professionnels
-    datent le plus souvent la grossesse en semaines d’aménorrhée (SA), ce qui revient au même
-    point de départ mais ajoute deux semaines au compte en semaines de grossesse : le terme
-    est alors fixé à 41 SA, et il tombe sur la même date. Sur cette page, le compte principal
-    est donné en semaines de grossesse, avec l’équivalent en SA à côté. L’arithmétique est la
-    même, seule l’étiquette change.
+    Les semaines sont comptées à partir du premier jour des dernières règles, pas à partir
+    de la conception. C’est ce que la France appelle les semaines d’aménorrhée (SA). Les
+    semaines de grossesse (SG) partent de la conception et sont toujours inférieures de
+    deux : 12 SA = 10 SG. Cette page compte en SA. La date affichée ici est à 40 SA
+    (280 jours), comme au Québec et dans de nombreux pays ; en France, la date prévue
+    d’accouchement (DPA) est fixée par convention à 41 SA, soit une semaine plus tard.
+    Votre sage-femme ou votre médecin vous donnera la date retenue pour votre suivi.
   </p>
 
   <h2 id="un-exemple-calcule-a-la-main">Un exemple, calculé à la main</h2>
-  <table>
+  <table class="table--text">
     <thead>
       <tr><th scope="col">Étape</th><th scope="col">Calcul</th><th scope="col">Date</th></tr>
     </thead>
     <tbody>
-      <tr><td>Début des dernières règles</td><td>La date que vous saisissez</td><td class="num">1er février 2026</td></tr>
-      <tr><td>Règle de Naegele</td><td>Plus 7 jours, moins 3 mois, plus 1 an</td><td class="num">8 novembre 2026</td></tr>
-      <tr class="point"><td>Date prévue d’accouchement</td><td>Ce qui revient à ajouter 280 jours</td><td class="num">8 novembre 2026</td></tr>
+      <tr><td>Début des dernières règles</td><td>La date que vous saisissez</td><td class="num nowrap">1er février 2026</td></tr>
+      <tr><td>Règle de Naegele</td><td>Plus 7 jours, moins 3 mois, plus 1 an</td><td class="num nowrap">8 novembre 2026</td></tr>
+      <tr class="point"><td>Date prévue d’accouchement</td><td>Cette page ajoute 280 jours ; pour cette date, les deux méthodes concordent</td><td class="num nowrap">8 novembre 2026</td></tr>
     </tbody>
   </table>
   <p>
+    Les deux méthodes ne concordent pas toujours : pour des dernières règles le 1er mai
+    2026, la règle de Naegele donne le 8 février 2027 et l’ajout de 280 jours donne le
+    5 février 2027. Cette page utilise la date des 280 jours.
+  </p>
+  <p>
     Deuxième exemple : avec des dernières règles commencées le 20 septembre 2026, le 13
-    novembre 2026 la grossesse en est à 54 jours, comptés comme 7 semaines et 5 jours de
-    grossesse, soit 9 semaines et 5 jours d’aménorrhée, et la date prévue d’accouchement est
-    le 27 juin 2027.
+    novembre 2026, 54 jours se sont écoulés, soit 7 SA + 5 jours (5 semaines et 5 jours de
+    grossesse depuis la conception), et la date prévue d’accouchement est le 27 juin 2027
+    à 40 SA, le 4 juillet 2027 à 41 SA.
   </p>
 
   <h2 id="questions-frequentes">Questions fréquentes</h2>
@@ -105,7 +112,7 @@ import Base from '../../../layouts/Base.astro';
     </dd>
   </dl>
 
-  <p class="meta">Sources : la règle de Naegele telle que la présente l’ACOG dans ses recommandations sur l’estimation de la date d’accouchement. Page vérifiée le 13 novembre 2026.</p>
+  <p class="meta">Sources : la règle de Naegele telle que la présente l’ACOG dans ses recommandations sur l’estimation de la date d’accouchement ; Santé.fr pour la convention française des 41 SA. Page vérifiée pour la dernière fois le 13 décembre 2026.</p>
 
   <script>
     const lmpEl = document.getElementById('lmp');
@@ -116,42 +123,80 @@ import Base from '../../../layouts/Base.astro';
       return new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     }
 
+    function showError(msg, el) {
+      if (el) el.setAttribute('aria-invalid', 'true');
+      out.innerHTML = '<p role="alert">' + msg + '</p>';
+    }
+
     function compute() {
-      const lmp = lmpEl.valueAsDate;
-      if (!lmp) {
+      lmpEl.removeAttribute('aria-invalid');
+      cycEl.removeAttribute('aria-invalid');
+      if (!lmpEl.value) {
         out.innerHTML = '<p class="result-note">Indiquez le premier jour de vos dernières règles et l’estimation s’affiche ici.</p>';
         return;
       }
-      const cycle = Math.min(45, Math.max(20, parseInt(cycEl.value, 10) || 28));
-      const start = Date.UTC(lmp.getFullYear(), lmp.getMonth(), lmp.getDate());
-      const adjust = (cycle - 28) * 86400000;
-      const edd = start + 280 * 86400000 + adjust;
+      const parts = lmpEl.value.split('-').map(Number);
+      const start = Date.UTC(parts[0], parts[1] - 1, parts[2]);
       const now = new Date();
       const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-      const days = Math.round((today - start) / 86400000);
+      if (start > today) {
+        showError('Cette date est dans le futur. Indiquez le premier jour de vos dernières règles.', lmpEl);
+        return;
+      }
+      let cycle = 28;
+      let blankCycle = false;
+      if (cycEl.value.trim() === '') {
+        blankCycle = true;
+      } else {
+        cycle = Number(cycEl.value);
+        if (!Number.isInteger(cycle) || cycle < 20 || cycle > 45) {
+          showError('La durée du cycle doit être comprise entre 20 et 45 jours. En cas de doute, laissez 28.', cycEl);
+          return;
+        }
+      }
+      const eff = start + (cycle - 28) * 86400000;
+      const days = Math.round((today - eff) / 86400000);
+      if (days > 308) {
+        showError('Cette date remonte à plus de 44 semaines. Vérifiez l’année.', lmpEl);
+        return;
+      }
+      const edd = eff + 280 * 86400000;
+      const dpa41 = eff + 287 * 86400000;
       const weeks = Math.floor(days / 7);
       const rem = days % 7;
-      const tri2 = start + 98 * 86400000 + adjust;
-      const tri3 = start + 196 * 86400000 + adjust;
+      const tri2 = eff + 98 * 86400000;
+      const tri3 = eff + 196 * 86400000;
+      const dayWord = rem <= 1 ? 'jour' : 'jours';
       let gaText;
-      if (days < 0) {
-        gaText = 'Cette date est encore dans le futur, il n’y a donc pas encore de compte de semaines.';
-      } else if (days > 300) {
-        gaText = 'Cette date remonte à plus de 43 semaines. Si la grossesse est toujours en cours, les dates doivent être examinées par un soignant.';
+      if (cycle !== 28) {
+        gaText = 'En tenant compte de votre cycle de ' + cycle + ' jours, vous en êtes aujourd’hui à ' + weeks + ' SA + ' + rem + ' ' + dayWord;
       } else {
-        gaText = 'Comptées à partir de cette date, vous en êtes aujourd’hui à ' + weeks + ' semaines et ' + rem + ' jours de grossesse, soit ' + (weeks + 2) + ' semaines et ' + rem + ' jours d’aménorrhée (' + days + ' jours écoulés).';
+        gaText = 'Vous en êtes aujourd’hui à ' + weeks + ' SA + ' + rem + ' ' + dayWord + ' (' + days + ' jours depuis le premier jour de vos dernières règles)';
+      }
+      if (weeks >= 2) {
+        const sg = weeks - 2;
+        gaText += ', soit ' + sg + (sg <= 1 ? ' semaine' : ' semaines') + ' de grossesse depuis la conception';
+      }
+      gaText += '.';
+      if (blankCycle) gaText += ' Cycle de 28 jours utilisé.';
+      if (days > 287) {
+        gaText += ' C’est après la date prévue. Si vous êtes toujours enceinte, votre sage-femme ou votre médecin vous suit de plus près, et c’est leur plan qu’il faut suivre.';
+      } else if (days > 280) {
+        gaText += ' La date prévue est passée, ce qui est fréquent. C’est le plan de votre sage-femme ou de votre médecin qu’il faut suivre.';
       }
       out.innerHTML =
-        '<p class="result-figure">Accouchement prévu autour du ' + fmtDate(edd) + '</p>' +
+        '<p class="result-figure">Accouchement prévu autour du <span class="nowrap">' + fmtDate(edd) + '</span></p>' +
         '<p>' + gaText + '</p>' +
-        '<table><tbody>' +
-        '<tr><td>Début du deuxième trimestre</td><td class="num">' + fmtDate(tri2) + '</td></tr>' +
-        '<tr><td>Début du troisième trimestre</td><td class="num">' + fmtDate(tri3) + '</td></tr>' +
+        '<p>En France, la DPA est fixée à 41 SA : <span class="nowrap">' + fmtDate(dpa41) + '</span>.</p>' +
+        '<table class="table--text"><tbody>' +
+        '<tr><td>Début du deuxième trimestre</td><td class="num nowrap">' + fmtDate(tri2) + '</td></tr>' +
+        '<tr><td>Début du troisième trimestre</td><td class="num nowrap">' + fmtDate(tri3) + '</td></tr>' +
         '</tbody></table>' +
-        '<p class="result-note">Environ 1 bébé sur 20 seulement arrive à la date prévue exacte. La plupart arrivent dans les deux semaines qui l’entourent.</p>';
+        '<p class="result-note">La plupart des bébés arrivent dans les deux semaines qui entourent la date prévue exacte.</p>';
     }
 
     document.getElementById('calc').addEventListener('click', compute);
     lmpEl.addEventListener('change', compute);
+    cycEl.addEventListener('change', compute);
   </script>
 </Base>

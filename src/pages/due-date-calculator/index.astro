@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 
 <Base
   title="Due date calculator: estimated due date and how far along you are"
-  description="Estimate a due date from the first day of your last period, and see how many weeks pregnant you are today. Naegele’s rule, printed on the page."
+  description="Estimate a due date from the first day of your last period, and see how many weeks pregnant you are today. 280 days from the last period, working printed on the page."
 >
   <h1>Due date calculator</h1>
   <p class="lede">
@@ -12,9 +12,6 @@ import Base from '../../layouts/Base.astro';
     you are today, and the date each trimester turns. Every date here is an estimate, and the
     page explains why below.
   </p>
-    <figure class="fig fig--health"><img src="/img/due.webp" alt="A baby in a sun hat floating in a pool ring" width="1200" height="514" decoding="async"></figure>
-    <nav class="onpage" aria-label="On this page"><p class="onpage-title">On this page</p><ul><li><a href="#how-the-estimate-is-made">How the estimate is made</a></li><li><a href="#one-example-worked-by-hand">One example, worked by hand</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></nav>
-
   <div class="sheet">
     <div class="field-grid">
       <div>
@@ -37,33 +34,45 @@ import Base from '../../layouts/Base.astro';
     </p>
   </div>
 
+    <figure class="fig fig--health"><img src="/img/due.webp" alt="A baby in sunglasses floating in a pool ring" width="1200" height="514" decoding="async"><figcaption>Most babies arrive in the two weeks either side of the estimated date.</figcaption></figure>
+    <nav class="onpage" aria-label="On this page"><p class="onpage-title">On this page</p><ul><li><a href="#how-the-estimate-is-made">How the estimate is made</a></li><li><a href="#one-example-worked-by-hand">One example, worked by hand</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></nav>
+
   <h2 id="how-the-estimate-is-made">How the estimate is made</h2>
   <p>
-    The standard method is Naegele’s rule, from the 1800s and still the first calculation in
-    most clinics: take the first day of the last period, add seven days, subtract three
-    months, add a year. That is the same as adding 280 days, which is 40 weeks. It assumes a
-    28 day cycle with ovulation on day 14. If your cycle is longer or shorter, this page
-    shifts the date by the difference, because ovulation usually moves with the cycle.
+    The classic method is Naegele’s rule, from the 1800s and still widely used: take the
+    first day of the last period, add seven days, subtract three months, add a year. It
+    gives a date 280 to 283 days after the period began, depending on month lengths. This
+    page adds exactly 280 days (40 weeks) instead, so the due date is always exactly 40
+    weeks 0 days and the week count agrees with it. The two dates differ by up to three
+    days. Both assume a 28 day cycle with ovulation on day 14. If your cycle is longer or
+    shorter, this page shifts the date by the difference, because ovulation usually moves
+    with the cycle, and the week count shifts with it.
   </p>
   <p>
     Weeks are counted from the last period, not from conception. That is why you are called
     two weeks pregnant at conception and four weeks on the day a period is missed. French
-    practice counts the same span as semaines d’aménorrhée, weeks since the last period,
-    sometimes with two weeks added when speaking of weeks of pregnancy. The arithmetic is the
-    same, only the label differs.
+    practice calls this same count semaines d’aménorrhée (SA). French semaines de
+    grossesse count from conception instead, so they run two weeks behind: 12 SA is 10 weeks
+    of pregnancy. France also fixes the due date at 41 SA, a week later than the 40 weeks
+    used here, so a French midwife’s date can be a week after the one above.
   </p>
 
   <h2 id="one-example-worked-by-hand">One example, worked by hand</h2>
-  <table>
+  <table class="table--text">
     <thead>
       <tr><th scope="col">Step</th><th scope="col">Working</th><th scope="col">Date</th></tr>
     </thead>
     <tbody>
-      <tr><td>Last period starts</td><td>The date you enter</td><td class="num">1 Feb 2026</td></tr>
-      <tr><td>Naegele’s rule</td><td>Plus 7 days, minus 3 months, plus 1 year</td><td class="num">8 Nov 2026</td></tr>
-      <tr class="point"><td>Estimated due date</td><td>Same as adding 280 days</td><td class="num">8 Nov 2026</td></tr>
+      <tr><td>Last period starts</td><td>The date you enter</td><td class="num nowrap">1 Feb 2026</td></tr>
+      <tr><td>Naegele’s rule</td><td>Plus 7 days, minus 3 months, plus 1 year</td><td class="num nowrap">8 Nov 2026</td></tr>
+      <tr class="point"><td>Estimated due date</td><td>This page adds 280 days; for this date both methods agree</td><td class="num nowrap">8 Nov 2026</td></tr>
     </tbody>
   </table>
+  <p>
+    The two methods do not always agree: for a last period on 1 May 2026, Naegele’s rule
+    gives 8 February 2027 and adding 280 days gives 5 February 2027. This page uses the
+    280 day date.
+  </p>
   <p>
     Second example: with a last period starting 20 September 2026, on 13 November 2026 the
     pregnancy is 54 days along, which is counted as 7 weeks and 5 days, and the due date is
@@ -93,7 +102,7 @@ import Base from '../../layouts/Base.astro';
     </dd>
   </dl>
 
-  <p class="meta">Sources: Naegele’s rule as set out by ACOG in its guidance on estimating the due date. The full explanation, with two examples worked by hand, is on our guide page: <a href="/guides/how-due-dates-are-calculated/">how due dates are calculated</a>. Page last checked 13 November 2026.</p>
+  <p class="meta">Sources: Naegele’s rule as set out by ACOG in its guidance on estimating the due date; Santé.fr for the French 41 SA convention. The full explanation, with two examples worked by hand, is on our guide page: <a href="/guides/how-due-dates-are-calculated/">how due dates are calculated</a>. Page last checked 13 December 2026.</p>
 
   <script>
     const lmpEl = document.getElementById('lmp');
@@ -104,42 +113,74 @@ import Base from '../../layouts/Base.astro';
       return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     }
 
+    function showError(msg, el) {
+      if (el) el.setAttribute('aria-invalid', 'true');
+      out.innerHTML = '<p role="alert">' + msg + '</p>';
+    }
+
     function compute() {
-      const lmp = lmpEl.valueAsDate;
-      if (!lmp) {
+      lmpEl.removeAttribute('aria-invalid');
+      cycEl.removeAttribute('aria-invalid');
+      if (!lmpEl.value) {
         out.innerHTML = '<p class="result-note">Enter the first day of your last period and the estimate appears here.</p>';
         return;
       }
-      const cycle = Math.min(45, Math.max(20, parseInt(cycEl.value, 10) || 28));
-      const start = Date.UTC(lmp.getFullYear(), lmp.getMonth(), lmp.getDate());
-      const adjust = (cycle - 28) * 86400000;
-      const edd = start + 280 * 86400000 + adjust;
+      const parts = lmpEl.value.split('-').map(Number);
+      const start = Date.UTC(parts[0], parts[1] - 1, parts[2]);
       const now = new Date();
       const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-      const days = Math.round((today - start) / 86400000);
+      if (start > today) {
+        showError('That date is in the future. Enter the first day of your last period.', lmpEl);
+        return;
+      }
+      let cycle = 28;
+      let blankCycle = false;
+      if (cycEl.value.trim() === '') {
+        blankCycle = true;
+      } else {
+        cycle = Number(cycEl.value);
+        if (!Number.isInteger(cycle) || cycle < 20 || cycle > 45) {
+          showError('Cycle length should be between 20 and 45 days. If you are not sure, leave 28.', cycEl);
+          return;
+        }
+      }
+      const eff = start + (cycle - 28) * 86400000;
+      const days = Math.round((today - eff) / 86400000);
+      if (days > 308) {
+        showError('That date is more than 44 weeks ago. Check the year.', lmpEl);
+        return;
+      }
+      const edd = eff + 280 * 86400000;
       const weeks = Math.floor(days / 7);
       const rem = days % 7;
-      const tri2 = start + 98 * 86400000 + adjust;
-      const tri3 = start + 196 * 86400000 + adjust;
+      const tri2 = eff + 98 * 86400000;
+      const tri3 = eff + 196 * 86400000;
+      const weekWord = weeks === 1 ? 'week' : 'weeks';
+      const dayWord = rem === 1 ? 'day' : 'days';
       let gaText;
-      if (days < 0) {
-        gaText = 'That date is still in the future, so there is no week count yet.';
-      } else if (days > 300) {
-        gaText = 'That date is more than 43 weeks ago. If the pregnancy is still going, the dates need a clinician to look at them.';
+      if (cycle !== 28) {
+        gaText = 'Allowing for your ' + cycle + ' day cycle, today you are ' + weeks + ' ' + weekWord + ' and ' + rem + ' ' + dayWord + ' pregnant.';
       } else {
-        gaText = 'Counting from that date, today is week ' + weeks + ', day ' + rem + ' of the pregnancy (' + days + ' days along).';
+        gaText = 'Today you are ' + weeks + ' ' + weekWord + ' and ' + rem + ' ' + dayWord + ' pregnant (' + days + ' days since the first day of your last period).';
+      }
+      if (blankCycle) gaText += ' Using a 28 day cycle.';
+      if (days > 287) {
+        gaText += ' That is past the estimated date. If you are still pregnant, your midwife or doctor will be keeping a closer eye on things, and their plan is the one to follow.';
+      } else if (days > 280) {
+        gaText += ' The estimated date has passed, which is common. Your midwife or doctor’s plan is the one to follow.';
       }
       out.innerHTML =
-        '<p class="result-figure">Due around ' + fmtDate(edd) + '</p>' +
+        '<p class="result-figure">Due around <span class="nowrap">' + fmtDate(edd) + '</span></p>' +
         '<p>' + gaText + '</p>' +
-        '<table><tbody>' +
-        '<tr><td>Second trimester starts</td><td class="num">' + fmtDate(tri2) + '</td></tr>' +
-        '<tr><td>Third trimester starts</td><td class="num">' + fmtDate(tri3) + '</td></tr>' +
+        '<table class="table--text"><tbody>' +
+        '<tr><td>Second trimester starts</td><td class="num nowrap">' + fmtDate(tri2) + '</td></tr>' +
+        '<tr><td>Third trimester starts</td><td class="num nowrap">' + fmtDate(tri3) + '</td></tr>' +
         '</tbody></table>' +
-        '<p class="result-note">Only about 1 baby in 20 arrives on the exact due date. Most arrive in the two weeks either side of it.</p>';
+        '<p class="result-note">Most babies arrive in the two weeks either side of the exact due date.</p>';
     }
 
     document.getElementById('calc').addEventListener('click', compute);
     lmpEl.addEventListener('change', compute);
+    cycEl.addEventListener('change', compute);
   </script>
 </Base>

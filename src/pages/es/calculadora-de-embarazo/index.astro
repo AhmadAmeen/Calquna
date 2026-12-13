@@ -8,7 +8,7 @@ import Base from '../../../layouts/Base.astro';
   altEs="/es/calculadora-de-embarazo/"
   altFr="/fr/calculateur-date-accouchement/"
   title="Calculadora de embarazo: fecha probable de parto y semanas de embarazo"
-  description="Calcula tu fecha probable de parto a partir del primer día de tu última regla y descubre de cuántas semanas estás hoy. La regla de Naegele, explicada en la página."
+  description="Calcula tu fecha probable de parto a partir del primer día de tu última regla y descubre de cuántas semanas estás hoy. 280 días desde la última regla, con el cálculo explicado en la página."
 >
   <h1>Calculadora de embarazo</h1>
   <p class="lede">
@@ -16,9 +16,6 @@ import Base from '../../../layouts/Base.astro';
     de cuántas semanas estás hoy y la fecha en que cambia cada trimestre. Todas las fechas de
     aquí son estimaciones, y más abajo se explica por qué.
   </p>
-    <figure class="fig fig--health"><img src="/img/due.webp" alt="Un bebé con gorro de sol flotando en un flotador" width="1200" height="514" decoding="async"></figure>
-    <nav class="onpage" aria-label="En esta página"><p class="onpage-title">En esta página</p><ul><li><a href="#como-se-hace-la-estimacion">Cómo se hace la estimación</a></li><li><a href="#un-ejemplo-calculado-a-mano">Un ejemplo, calculado a mano</a></li><li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li></ul></nav>
-
   <div class="sheet">
     <div class="field-grid">
       <div>
@@ -42,33 +39,48 @@ import Base from '../../../layouts/Base.astro';
     </p>
   </div>
 
+    <figure class="fig fig--health"><img src="/img/due.webp" alt="Un bebé con gafas de sol flotando en un flotador" width="1200" height="514" decoding="async"><figcaption>La mayoría de los bebés llega en las dos semanas anteriores o posteriores a la fecha prevista.</figcaption></figure>
+    <nav class="onpage" aria-label="En esta página"><p class="onpage-title">En esta página</p><ul><li><a href="#como-se-hace-la-estimacion">Cómo se hace la estimación</a></li><li><a href="#un-ejemplo-calculado-a-mano">Un ejemplo, calculado a mano</a></li><li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li></ul></nav>
+
   <h2 id="como-se-hace-la-estimacion">Cómo se hace la estimación</h2>
   <p>
-    El método habitual es la regla de Naegele, del siglo XIX y todavía el primer cálculo en la
-    mayoría de las consultas: se toma el primer día de la última regla, se suman siete días, se
-    restan tres meses y se suma un año. Es lo mismo que sumar 280 días, es decir, 40 semanas.
-    Supone un ciclo de 28 días con la ovulación el día 14. Si tu ciclo es más largo o más
-    corto, esta página desplaza la fecha en esa diferencia, porque la ovulación suele moverse
-    con el ciclo.
+    El método clásico es la regla de Naegele, del siglo XIX y todavía muy usada: se toma el
+    primer día de la última regla, se suman siete días, se restan tres meses y se suma un
+    año. Da una fecha entre 280 y 283 días después del inicio de la regla, según la duración
+    de los meses. Esta página suma exactamente 280 días (40 semanas), así que la fecha de
+    parto siempre cae en la semana 40 + 0 y el conteo de semanas coincide con ella. Las dos
+    fechas pueden diferir hasta tres días. Ambas suponen un ciclo de 28 días con ovulación
+    el día 14. Si tu ciclo es más largo o más corto, esta página desplaza la fecha esa
+    diferencia, porque la ovulación suele moverse con el ciclo, y el conteo de semanas se
+    desplaza con ella.
   </p>
   <p>
     Las semanas de gestación se cuentan desde la última regla, no desde la concepción. Por eso
     se dice que estás de dos semanas en el momento de la concepción y de cuatro semanas el día
-    en que falta la regla. En Francia el mismo periodo se cuenta en «semaines d’aménorrhée»,
-    semanas desde la última regla. La aritmética es la misma, solo cambia el nombre.
+    en que falta la regla. En Francia el mismo periodo se cuenta en «semaines d’aménorrhée»
+    (SA), semanas desde la
+    última regla; las «semaines de grossesse» cuentan desde la concepción y van dos semanas
+    por detrás: 12 SA son 10 semanas de embarazo. El conteo es el mismo, solo cambia el
+    nombre; en Francia la fecha prevista de parto se fija en 41 SA, una semana después de
+    los 280 días que usa esta página.
   </p>
 
   <h2 id="un-ejemplo-calculado-a-mano">Un ejemplo, calculado a mano</h2>
-  <table>
+  <table class="table--text">
     <thead>
       <tr><th scope="col">Paso</th><th scope="col">Cálculo</th><th scope="col">Fecha</th></tr>
     </thead>
     <tbody>
-      <tr><td>Empieza la última regla</td><td>La fecha que introduces</td><td class="num">1 feb 2026</td></tr>
-      <tr><td>Regla de Naegele</td><td>Más 7 días, menos 3 meses, más 1 año</td><td class="num">8 nov 2026</td></tr>
-      <tr class="point"><td>Fecha probable de parto</td><td>Lo mismo que sumar 280 días</td><td class="num">8 nov 2026</td></tr>
+      <tr><td>Empieza la última regla</td><td>La fecha que introduces</td><td class="num nowrap">1 feb 2026</td></tr>
+      <tr><td>Regla de Naegele</td><td>Más 7 días, menos 3 meses, más 1 año</td><td class="num nowrap">8 nov 2026</td></tr>
+      <tr class="point"><td>Fecha probable de parto</td><td>Esta página suma 280 días; en esta fecha ambos métodos coinciden</td><td class="num nowrap">8 nov 2026</td></tr>
     </tbody>
   </table>
+  <p>
+    Los dos métodos no siempre coinciden: con una última regla el 1 de mayo de 2026, la
+    regla de Naegele da el 8 de febrero de 2027 y sumar 280 días da el 5 de febrero de 2027.
+    Esta página usa la fecha de los 280 días.
+  </p>
   <p>
     Segundo ejemplo: con una última regla que empieza el 20 de septiembre de 2026, el 13 de
     noviembre de 2026 el embarazo lleva 54 días, que se cuentan como 7 semanas y 5 días, y la
@@ -98,7 +110,7 @@ import Base from '../../../layouts/Base.astro';
     </dd>
   </dl>
 
-  <p class="meta">Fuentes: la regla de Naegele según la recoge el ACOG en su guía para estimar la fecha de parto. Página revisada por última vez el 13 de noviembre de 2026.</p>
+  <p class="meta">Fuentes: la regla de Naegele según la recoge el ACOG en su guía para estimar la fecha de parto; Santé.fr para la convención francesa de las 41 SA. Página revisada por última vez el 13 de diciembre de 2026.</p>
 
   <script>
     const lmpEl = document.getElementById('lmp');
@@ -109,42 +121,74 @@ import Base from '../../../layouts/Base.astro';
       return new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     }
 
+    function showError(msg, el) {
+      if (el) el.setAttribute('aria-invalid', 'true');
+      out.innerHTML = '<p role="alert">' + msg + '</p>';
+    }
+
     function compute() {
-      const lmp = lmpEl.valueAsDate;
-      if (!lmp) {
+      lmpEl.removeAttribute('aria-invalid');
+      cycEl.removeAttribute('aria-invalid');
+      if (!lmpEl.value) {
         out.innerHTML = '<p class="result-note">Introduce el primer día de tu última regla y la estimación aparece aquí.</p>';
         return;
       }
-      const cycle = Math.min(45, Math.max(20, parseInt(cycEl.value, 10) || 28));
-      const start = Date.UTC(lmp.getFullYear(), lmp.getMonth(), lmp.getDate());
-      const adjust = (cycle - 28) * 86400000;
-      const edd = start + 280 * 86400000 + adjust;
+      const parts = lmpEl.value.split('-').map(Number);
+      const start = Date.UTC(parts[0], parts[1] - 1, parts[2]);
       const now = new Date();
       const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-      const days = Math.round((today - start) / 86400000);
+      if (start > today) {
+        showError('Esa fecha es futura. Introduce el primer día de tu última regla.', lmpEl);
+        return;
+      }
+      let cycle = 28;
+      let blankCycle = false;
+      if (cycEl.value.trim() === '') {
+        blankCycle = true;
+      } else {
+        cycle = Number(cycEl.value);
+        if (!Number.isInteger(cycle) || cycle < 20 || cycle > 45) {
+          showError('La duración del ciclo debe estar entre 20 y 45 días. Si no lo sabes, deja 28.', cycEl);
+          return;
+        }
+      }
+      const eff = start + (cycle - 28) * 86400000;
+      const days = Math.round((today - eff) / 86400000);
+      if (days > 308) {
+        showError('Esa fecha fue hace más de 44 semanas. Comprueba el año.', lmpEl);
+        return;
+      }
+      const edd = eff + 280 * 86400000;
       const weeks = Math.floor(days / 7);
       const rem = days % 7;
-      const tri2 = start + 98 * 86400000 + adjust;
-      const tri3 = start + 196 * 86400000 + adjust;
+      const tri2 = eff + 98 * 86400000;
+      const tri3 = eff + 196 * 86400000;
+      const weekWord = weeks === 1 ? 'semana' : 'semanas';
+      const dayWord = rem === 1 ? 'día' : 'días';
       let gaText;
-      if (days < 0) {
-        gaText = 'Esa fecha todavía está en el futuro, así que aún no hay conteo de semanas.';
-      } else if (days > 300) {
-        gaText = 'Esa fecha fue hace más de 43 semanas. Si el embarazo sigue en curso, las fechas tienen que revisarlas en consulta.';
+      if (cycle !== 28) {
+        gaText = 'Teniendo en cuenta tu ciclo de ' + cycle + ' días, hoy estás de ' + weeks + ' ' + weekWord + ' y ' + rem + ' ' + dayWord + '.';
       } else {
-        gaText = 'Contando desde esa fecha, hoy estás en la semana ' + weeks + ', día ' + rem + ' del embarazo (' + days + ' días de gestación).';
+        gaText = 'Hoy estás de ' + weeks + ' ' + weekWord + ' y ' + rem + ' ' + dayWord + ' de embarazo (' + days + ' días desde el primer día de tu última regla).';
+      }
+      if (blankCycle) gaText += ' Se usa un ciclo de 28 días.';
+      if (days > 287) {
+        gaText += ' Eso es después de la fecha prevista. Si sigues embarazada, tu matrona o tu médico te estarán vigilando más de cerca, y su plan es el que hay que seguir.';
+      } else if (days > 280) {
+        gaText += ' La fecha prevista ya ha pasado, algo frecuente. El plan de tu matrona o tu médico es el que hay que seguir.';
       }
       out.innerHTML =
-        '<p class="result-figure">Parto previsto hacia el ' + fmtDate(edd) + '</p>' +
+        '<p class="result-figure">Parto previsto hacia el <span class="nowrap">' + fmtDate(edd) + '</span></p>' +
         '<p>' + gaText + '</p>' +
-        '<table><tbody>' +
-        '<tr><td>Empieza el segundo trimestre</td><td class="num">' + fmtDate(tri2) + '</td></tr>' +
-        '<tr><td>Empieza el tercer trimestre</td><td class="num">' + fmtDate(tri3) + '</td></tr>' +
+        '<table class="table--text"><tbody>' +
+        '<tr><td>Empieza el segundo trimestre</td><td class="num nowrap">' + fmtDate(tri2) + '</td></tr>' +
+        '<tr><td>Empieza el tercer trimestre</td><td class="num nowrap">' + fmtDate(tri3) + '</td></tr>' +
         '</tbody></table>' +
-        '<p class="result-note">Solo alrededor de 1 de cada 20 bebés nace en la fecha exacta prevista. La mayoría llega en las dos semanas anteriores o posteriores.</p>';
+        '<p class="result-note">La mayoría de los bebés llega en las dos semanas anteriores o posteriores a la fecha exacta prevista.</p>';
     }
 
     document.getElementById('calc').addEventListener('click', compute);
     lmpEl.addEventListener('change', compute);
+    cycEl.addEventListener('change', compute);
   </script>
 </Base>

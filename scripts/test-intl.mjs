@@ -28,15 +28,17 @@ if (calcBtn) await calcBtn.click();
 await new Promise((r) => setTimeout(r, 300));
 check('es promedio', await page.$eval('#out', (e) => e.textContent), '8,11');
 
-// ES embarazo: FUR 1 Feb 2026 -> 8 de noviembre de 2026
+// ES embarazo: FUR 84 days ago -> due in 196 days, 12 semanas y 0 días
 await page.goto('http://localhost:8931/es/calculadora-de-embarazo/', { waitUntil: 'networkidle0' });
-await page.evaluate(() => {
+const partoLmp = new Date(Date.now() - 84 * 86400000).toISOString().slice(0, 10);
+const partoExpected = new Date(Date.now() + 196 * 86400000).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+await page.evaluate((v) => {
   const l = document.getElementById('lmp');
-  l.value = '2026-02-01';
+  l.value = v;
   l.dispatchEvent(new Event('change', { bubbles: true }));
-});
+}, partoLmp);
 await new Promise((r) => setTimeout(r, 300));
-check('es parto', await page.$eval('#out', (e) => e.textContent), '8 de noviembre de 2026');
+check('es parto', await page.$eval('#out', (e) => e.textContent), 'Parto previsto hacia el ' + partoExpected + 'Hoy estás de 12 semanas y 0 días');
 
 // FR salaire: default should compute; set 2500 non-cadre -> 1 925
 await page.goto('http://localhost:8931/fr/salaire-brut-net/', { waitUntil: 'networkidle0' });
