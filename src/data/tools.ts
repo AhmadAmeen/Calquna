@@ -53,7 +53,7 @@ export const TOOLS: ToolInfo[] = [
   "path": "/gpa-calculator/",
   "lang": "en",
   "cat": "school",
-  "name": "GPA calculator"
+  "name": "GPA calculator: calculate your GPA"
  },
  {
   "path": "/word-counter/",
@@ -77,7 +77,7 @@ export const TOOLS: ToolInfo[] = [
   "path": "/youtube-money-calculator/",
   "lang": "en",
   "cat": "creator",
-  "name": "YouTube money calculator"
+  "name": "YouTube money calculator: how much are views worth?"
  },
  {
   "path": "/tiktok-money-calculator/",
@@ -113,7 +113,7 @@ export const TOOLS: ToolInfo[] = [
   "path": "/es/calculadora-de-embarazo/",
   "lang": "es",
   "cat": "health",
-  "name": "Calculadora de embarazo"
+  "name": "Calculadora de parto y de embarazo"
  },
  {
   "path": "/es/calculadora-de-sueno/",

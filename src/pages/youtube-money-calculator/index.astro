@@ -3,17 +3,19 @@ import Base from '../../layouts/Base.astro';
 ---
 
 <Base
-  title="YouTube money calculator: what views are worth in ad revenue"
-  description="Estimate YouTube ad earnings from monthly views and your niche. Uses published creator RPM figures by niche, and says plainly why every estimate like this is a range."
+  title="YouTube money calculator: how much is 90k views on YouTube?"
+  description="How much is 90k views on YouTube? About $495 at the tech median RPM, more for finance, far less for Shorts. Estimate ad earnings from your views and niche."
 >
-  <h1>YouTube money calculator</h1>
+  <h1>YouTube money calculator: how much are views worth?</h1>
   <p class="lede">
-    YouTube pays creators a share of the advertising money, worked out per thousand views.
-    Put in your monthly views, pick the kind of channel, and this page gives an honest range,
-    not a single flattering number.
+    How much is 90k views on YouTube? At the tech median rate used below, about $495 in ad
+    money: 90,000 views is 90 thousands, and 90 × $5.50 = $495. A finance channel would make
+    closer to $986 from the same views, a gaming channel about $315, and 90,000 Shorts views
+    only about $4.50. Put in your own views and channel kind below for an honest range, not a
+    single flattering number.
   </p>
     <figure class="fig fig--creator"><img src="/img/youtube.webp" alt="A video editing timeline on a computer screen" width="1200" height="514" decoding="async"></figure>
-    <nav class="onpage" aria-label="On this page"><p class="onpage-title">On this page</p><ul><li><a href="#how-youtube-pay-works">How YouTube pay works</a></li><li><a href="#one-example-worked-by-hand">One example, worked by hand</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></nav>
+    <nav class="onpage" aria-label="On this page"><p class="onpage-title">On this page</p><ul><li><a href="#how-youtube-pay-works">How YouTube pay works</a></li><li><a href="#one-example-worked-by-hand">What 90k views pays, worked by hand</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></nav>
 
   <div class="sheet">
     <div class="field-grid">
@@ -65,16 +67,29 @@ import Base from '../../layouts/Base.astro';
     $0.07 per thousand, which is why the Shorts setting ignores the niche.
   </p>
 
-  <h2 id="one-example-worked-by-hand">One example, worked by hand</h2>
+  <h2 id="one-example-worked-by-hand">What 90k views pays, worked by hand</h2>
   <p>
-    A tech channel with 100,000 views a month at the tech median RPM of $5.50: 100,000 ÷ 1,000
-    × 5.50 = <strong>$550 a month</strong>, $6,600 a year if it held steady, which it will
-    not. The same views on a finance channel at $10.96 would be $1,096. On Shorts at $0.05,
-    they would be $5. Views are not money until you know which views they are.
+    The formula is views ÷ 1,000 × RPM, so 90,000 views counts as 90. A tech channel at the
+    tech median RPM of $5.50 makes 90 × 5.50 = <strong>about $495</strong>. That is the middle
+    figure: realistically somewhere between $297 and $792, depending on where the viewers
+    live and the time of year. The same 90,000 views on a finance channel at $10.96 would be
+    about $986, on a gaming channel at $3.50 about $315, and on Shorts at $0.05 about $4.50.
+    Views are not money until you know which views they are.
+  </p>
+  <p>
+    The same sum at 100,000 views a month on a tech channel: 100 × 5.50 = $550 a month,
+    $6,600 a year if it held steady, which it will not.
   </p>
 
   <h2 id="questions-people-ask">Questions people ask</h2>
   <dl class="faq">
+    <dt>How much is 90k views on YouTube?</dt>
+    <dd>
+      It depends on the channel. At the median rates on this page, 90,000 long video views
+      pay about $986 for finance, $495 for tech, $401 for lifestyle and $315 for gaming.
+      90,000 Shorts views pay about $4.50. Your own figure can sit well above or below these
+      middles, which is why the calculator gives a range.
+    </dd>
     <dt>How many views do I need to earn $1,000 a month?</dt>
     <dd>
       At the tech median, about 180,000 views a month. At the finance median, about 90,000. At
@@ -97,7 +112,7 @@ import Base from '../../layouts/Base.astro';
     </dd>
   </dl>
 
-  <p class="meta">Method: views ÷ 1,000 × RPM, niche medians from creator-disclosed figures published as open data (CC BY 4.0). Page last checked 13 November 2026.</p>
+  <p class="meta">Method: views ÷ 1,000 × RPM, niche medians from creator-disclosed figures published as open data (CC BY 4.0). Page last checked 17 December 2026.</p>
 
   <script>
     const $ = (id) => document.getElementById(id);

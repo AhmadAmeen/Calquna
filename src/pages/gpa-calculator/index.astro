@@ -3,17 +3,18 @@ import Base from '../../layouts/Base.astro';
 ---
 
 <Base
-  title="GPA calculator: grade point average from your grades and credits"
-  description="Work out your GPA on the 4.0 scale from letter grades and credit hours, subject by subject, and see what a target GPA would take."
+  title="GPA calculator: calculate GPA with the GPA calculation formula"
+  description="Calculate GPA on the 4.0 scale from letter grades and credit hours. The GPA calculation formula is total grade points divided by total credits, with a worked example."
 >
-  <h1>GPA calculator</h1>
+  <h1>GPA calculator: calculate your GPA</h1>
   <p class="lede">
-    Add a row for each subject: the letter grade and the credit hours. The calculator weighs
-    each grade by its credits, which is the part people get wrong when they average grades in
-    their head.
+    Add a row for each subject: the letter grade and the credit hours. The GPA calculation
+    formula is simple: add up the grade points for every subject, then divide by the total
+    credits. Each grade is weighed by its credits, which is the part people get wrong when
+    they average grades in their head.
   </p>
     <figure class="fig fig--school"><img src="/img/gpa.webp" alt="Open books and a notebook on a library desk" width="1200" height="514" decoding="async"></figure>
-    <nav class="onpage" aria-label="On this page"><p class="onpage-title">On this page</p><ul><li><a href="#how-gpa-is-counted">How GPA is counted</a></li><li><a href="#one-example-worked-by-hand">One example, worked by hand</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></nav>
+    <nav class="onpage" aria-label="On this page"><p class="onpage-title">On this page</p><ul><li><a href="#gpa-calculation-formula">The GPA calculation formula</a></li><li><a href="#one-example-worked-by-hand">One example, worked by hand</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></nav>
 
   <div class="sheet">
     <table>
@@ -31,12 +32,16 @@ import Base from '../../layouts/Base.astro';
     </div>
   </div>
 
-  <h2 id="how-gpa-is-counted">How GPA is counted</h2>
+  <h2 id="gpa-calculation-formula">The GPA calculation formula</h2>
   <p>
-    Each letter grade carries points: A is 4.0, B is 3.0, C is 2.0, D is 1.0, F is 0. Multiply
-    the points by the subject’s credit hours, add those products up, and divide by the total
-    credits. A 4 credit B (12 points) pulls the average harder than a 1 credit A (4 points),
-    which is exactly the weighting the formula is there to do.
+    <strong>GPA = total grade points ÷ total credits.</strong>
+  </p>
+  <p>
+    Each letter grade carries points: A is 4.0, B is 3.0, C is 2.0, D is 1.0, F is 0. For
+    each subject, multiply the points by the credit hours. Add those products up to get your
+    total grade points, then divide by the total credits. A 4 credit B (12 points) pulls the
+    average harder than a 1 credit A (4 points), which is exactly the weighting the formula
+    is there to do.
   </p>
   <table>
     <thead>
@@ -57,6 +62,10 @@ import Base from '../../layouts/Base.astro';
   </p>
 
   <h2 id="one-example-worked-by-hand">One example, worked by hand</h2>
+  <p>
+    Say you take three subjects in a term: History, Biology and English. Here is the formula
+    applied to each one.
+  </p>
   <table>
     <thead>
       <tr><th scope="col">Subject</th><th scope="col">Grade</th><th scope="col" class="num">Credits</th><th scope="col" class="num">Points × credits</th></tr>
@@ -68,9 +77,20 @@ import Base from '../../layouts/Base.astro';
       <tr class="point"><td>Total</td><td>35.1 ÷ 10 credits</td><td class="num">10</td><td class="num">GPA 3.51</td></tr>
     </tbody>
   </table>
+  <p>
+    So the grade points are 12.0 + 12.0 + 11.1 = 35.1, the credits are 3 + 4 + 3 = 10, and
+    35.1 ÷ 10 = 3.51. That is the whole calculation. The calculator above does the same sum
+    for as many subjects as you add.
+  </p>
 
   <h2 id="questions-people-ask">Questions people ask</h2>
   <dl class="faq">
+    <dt>How can I calculate GPA by hand?</dt>
+    <dd>
+      Turn each grade into points (A is 4.0, B is 3.0, and so on), multiply by the subject’s
+      credits, add the results together, and divide by the total credits. The worked example
+      above shows each step with real numbers.
+    </dd>
     <dt>What is a good GPA?</dt>
     <dd>
       3.0 is a B average and the line many employers and graduate programmes ask for. 3.5 and
@@ -94,7 +114,7 @@ import Base from '../../layouts/Base.astro';
     </dd>
   </dl>
 
-  <p class="meta">Method: grade points weighted by credit hours, standard US 4.0 scale. Page last checked 13 November 2026.</p>
+  <p class="meta">Method: grade points weighted by credit hours, standard US 4.0 scale. Page last checked 17 December 2026.</p>
 
   <script>
     const rowsEl = document.getElementById('rows');
