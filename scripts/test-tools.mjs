@@ -172,6 +172,18 @@ check('words', await page.$eval('#words', (e) => e.textContent), '5');
 await page.goto('http://localhost:8931/compound-interest-calculator/', { waitUntil: 'networkidle0' });
 await new Promise((r) => setTimeout(r, 300));
 check('compound', await page.$eval('#out', (e) => e.textContent), '54,713.58');
+// Compound APY mode: 7% APY is nominal 6.79%, so the same inputs give 53,881.86.
+await page.evaluate(() => { document.getElementById('ratemode').value = 'apy'; document.getElementById('calc').click(); });
+await new Promise((r) => setTimeout(r, 300));
+check('compound apy', await page.$eval('#out', (e) => e.textContent), '53,881.86');
+// Compound invalid: fractional years must be rejected, never truncated to 2.
+await page.evaluate(() => { document.getElementById('ratemode').value = 'nominal'; document.getElementById('years').value = '2.5'; document.getElementById('calc').click(); });
+await new Promise((r) => setTimeout(r, 300));
+check('compound fractional years', await page.$eval('#out', (e) => e.textContent), 'whole number of years from 1 to 60');
+// Compound invalid: negative start rejected with no result figure.
+await page.evaluate(() => { document.getElementById('principal').value = '-10000'; document.getElementById('years').value = '10'; document.getElementById('calc').click(); });
+await new Promise((r) => setTimeout(r, 300));
+check('compound negative', await page.$eval('#out', (e) => e.textContent), "can't be negative");
 
 // Salary: default 60000 -> 28.85 an hour
 await page.goto('http://localhost:8931/salary-to-hourly-calculator/', { waitUntil: 'networkidle0' });

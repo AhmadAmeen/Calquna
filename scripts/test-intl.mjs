@@ -58,6 +58,24 @@ check('fr lang', await page.$eval('html', (e) => e.getAttribute('lang')), 'fr');
 const hreflangCount = await page.evaluate(() => document.querySelectorAll('link[hreflang]').length);
 results.push(['hreflang links', hreflangCount >= 4, 'count=' + hreflangCount]);
 
+// ES compound: decimal comma rate 7,5 accepted; default shape still computes.
+await page.goto('http://localhost:8931/es/calculadora-interes-compuesto/', { waitUntil: 'networkidle0' });
+await page.evaluate(() => { document.getElementById('rate').value = '7,5'; document.getElementById('calc').click(); });
+await new Promise((r) => setTimeout(r, 300));
+check('es compound decimal comma', await page.$eval('#out', (e) => e.textContent), 'Después de 10 años');
+// ES compound invalid: 0 years rejected honestly.
+await page.evaluate(() => { document.getElementById('years').value = '0'; document.getElementById('calc').click(); });
+await new Promise((r) => setTimeout(r, 300));
+check('es compound zero years', await page.$eval('#out', (e) => e.textContent), 'número entero de años');
+// FR compound: decimal comma + invalid rate error in French.
+await page.goto('http://localhost:8931/fr/calculateur-interets-composes/', { waitUntil: 'networkidle0' });
+await page.evaluate(() => { document.getElementById('rate').value = '7,5'; document.getElementById('calc').click(); });
+await new Promise((r) => setTimeout(r, 300));
+check('fr compound decimal comma', await page.$eval('#out', (e) => e.textContent), 'Au bout de 10 ans');
+await page.evaluate(() => { document.getElementById('rate').value = '-7'; document.getElementById('calc').click(); });
+await new Promise((r) => setTimeout(r, 300));
+check('fr compound invalid rate', await page.$eval('#out', (e) => e.textContent), 'taux annuel compris entre 0 et 100');
+
 await browser.close();
 let fail = 0;
 for (const [name, ok, got] of results) {

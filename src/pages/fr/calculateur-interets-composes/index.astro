@@ -8,46 +8,54 @@ import Base from '../../../layouts/Base.astro';
   altEs="/es/calculadora-interes-compuesto/"
   altFr="/fr/calculateur-interets-composes/"
   title="Calculateur d’intérêts composés : ce que deviennent épargne et placements"
-  description="Calculez ce qu’un capital de départ et des versements mensuels deviennent à un taux donné, année par année, avec les versements et les intérêts présentés séparément."
+  description="Calculez ce qu’un capital de départ et des versements mensuels deviennent à un taux nominal ou APY/AER donné, année par année, avec les versements et les intérêts présentés séparément."
 >
   <h1>Calculateur d’intérêts composés</h1>
   <p class="lede">
     L’argent laissé tranquille produit des intérêts sur ses propres intérêts. Cette deuxième
-    partie, les intérêts sur les intérêts, est ce que cette page compte. Indiquez un montant
+    partie, les intérêts sur les intérêts, est ce qui s’additionne. Indiquez un montant
     de départ, un versement mensuel si vous en faites un, un taux et un nombre d’années, et
     vous obtenez le montant final avec la croissance montrée année par année.
   </p>
-    <figure class="fig fig--money"><img src="/img/money.webp" alt="Des pièces sur une table et une jeune pousse qui grandit au milieu" width="1200" height="514" decoding="async"></figure>
-    <nav class="onpage" aria-label="Sur cette page"><p class="onpage-title">Sur cette page</p><ul><li><a href="#la-formule">La formule</a></li><li><a href="#un-exemple-deroule-pas-a-pas">Un exemple, déroulé pas à pas</a></li><li><a href="#questions-frequentes">Questions fréquentes</a></li></ul></nav>
 
   <div class="sheet">
     <div class="field-grid">
       <div>
         <label for="principal">Montant de départ</label>
-        <input type="number" id="principal" inputmode="decimal" min="0" step="any" value="10000" />
+        <input type="text" id="principal" inputmode="decimal" min="0" step="any" value="10000" />
       </div>
       <div>
-        <label for="monthly">Ajouté chaque mois</label>
-        <input type="number" id="monthly" inputmode="decimal" min="0" step="any" value="200" />
+        <label for="monthly">Versement mensuel (en fin de mois)</label>
+        <input type="text" id="monthly" inputmode="decimal" min="0" step="any" value="200" />
       </div>
       <div>
         <label for="rate">Taux d’intérêt annuel (%)</label>
-        <input type="number" id="rate" inputmode="decimal" min="0" max="100" step="any" value="7" />
+        <input type="text" id="rate" inputmode="decimal" min="0" max="100" step="any" value="7" />
       </div>
       <div>
         <label for="years">Années</label>
-        <input type="number" id="years" inputmode="numeric" min="1" max="60" step="1" value="10" />
+        <input type="text" id="years" inputmode="numeric" min="1" max="60" step="1" value="10" />
+      </div>
+      <div>
+        <label for="ratemode">Ce taux est</label>
+        <select id="ratemode">
+          <option value="nominal">Nominal, composé mensuellement</option>
+          <option value="apy">APY ou AER (composition déjà incluse)</option>
+        </select>
       </div>
     </div>
     <button class="btn btn--primary" id="calc" type="button">Calculer la croissance</button>
     <div id="out" aria-live="polite" style="margin-top:1.5rem;"></div>
     <p class="result-note">
-      C’est de l’arithmétique, pas une prévision ni un conseil financier. Les placements réels
+      Utilisez n’importe quelle monnaie ; le calculateur traite tous les montants de la même façon. C’est de l’arithmétique, pas une prévision ni un conseil financier. Les placements réels
       montent et descendent, facturent des frais et sont imposés. Les comptes d’épargne paient
       ce qu’ils paient, et le taux change. Prenez la réponse comme ce que les chiffres feraient
       si le taux restait stable, ce qu’il ne fera pas.
     </p>
   </div>
+
+    <figure class="fig fig--money"><img src="/img/money.webp" alt="Des pièces sur une table et une jeune pousse qui grandit au milieu" width="1200" height="514" decoding="async"><figcaption>Les intérêts sur les intérêts démarrent lentement. Ensuite, l’assiette n’est plus seulement ce que vous avez versé.</figcaption></figure>
+    <nav class="onpage" aria-label="Sur cette page"><p class="onpage-title">Sur cette page</p><ul><li><a href="#la-formule">La formule</a></li><li><a href="#un-exemple-deroule-pas-a-pas">Un exemple, déroulé pas à pas</a></li><li><a href="#questions-frequentes">Questions fréquentes</a></li></ul></nav>
 
   <h2 id="la-formule">La formule</h2>
   <p>
@@ -55,76 +63,121 @@ import Base from '../../../layouts/Base.astro';
     annuel sous forme décimale, n le nombre de fois par an où les intérêts sont ajoutés (12 en
     mensuel), et t les années. Les versements mensuels ont la même forme, additionnés : chaque
     versement se compose pendant les mois où il reste en place, ce qui donne versement ×
-    [((1 + r/n)<sup>nt</sup> − 1) ÷ (r/n)]. Cette page compose mensuellement, comme le font la plupart
-    des comptes d’épargne et des projections de placement.
+    [((1 + r/n)<sup>nt</sup> − 1) ÷ (r/n)]. Cette page compose mensuellement. Les comptes d’épargne composent en général chaque
+    jour ou chaque mois, et l’écart est faible ; certains ne composent qu’une fois par an et
+    les rendements des placements sont le plus souvent donnés par année, vérifiez donc le
+    fonctionnement du vôtre.
   </p>
 
   <h2 id="un-exemple-deroule-pas-a-pas">Un exemple, déroulé pas à pas</h2>
   <p>
     Partez de 10 000 à 7 % par an pendant 10 ans, sans rien ajouter : 10 000 × (1 + 0,07/12)<sup>120</sup>
-    = <strong>20 096,61</strong>. L’argent double à peu près, et seulement la moitié de ces
-    seconds 10 000 correspond à des intérêts sur la somme d’origine à proprement parler.
-    Ajoutez 200 par mois en plus et les versements atteignent à eux seuls 34 616,96. Au
-    total : vous avez versé 34 000 sur la décennie et vous terminez avec
-    <strong>54 713,58</strong>, dont 20 713,58 d’intérêts. Cet écart, des intérêts qui
-    dépassent la moitié de ce que vous avez versé, est tout l’intérêt de commencer tôt.
+    = <strong>20 096,61</strong>. L’argent double à peu près. Un intérêt simple aurait ajouté 7 000 (700 par an pendant
+    dix ans) ; les 3 097 restants environ sont des intérêts sur les intérêts. Ajoutez 200 par
+    mois en plus et les versements atteignent à eux seuls 34 616,96. Au total : vous avez
+    versé 34 000 sur la décennie et vous terminez avec <strong>54 713,58</strong>, dont
+    20 713,58 d’intérêts (les deux parties ci-dessus font 54 713,57, un centime d’écart à
+    cause des arrondis). Cet écart, des intérêts qui dépassent la moitié de ce que vous avez
+    versé, est tout l’intérêt de commencer tôt.
   </p>
 
   <h2 id="questions-frequentes">Questions fréquentes</h2>
   <dl class="faq">
     <dt>Quel taux dois-je mettre ?</dt>
     <dd>
-      Pour un compte d’épargne, le taux du compte. Pour un placement boursier de long terme,
-      on teste souvent de 5 % à 8 % par an avant inflation, parce que cela encadre la moyenne
-      historique de long terme de nombreux marchés, mais elle arrive par à-coups, jamais en
-      ligne régulière. Quiconque vous promet un taux élevé et fixe vous vend quelque chose.
+      Pour un compte d’épargne, utilisez le taux nominal du compte. Pour les placements,
+      personne ne connaît le taux futur : essayez-en plusieurs, par exemple 3 %, 5 % et 7 %,
+      pour voir de combien la réponse bouge. Les rendements arrivent par à-coups, jamais en
+      ligne régulière, et une promesse de taux élevé sans risque mérite la méfiance.
+    </dd>
+    <dt>Est-ce le taux de mon compte ?</dt>
+    <dd>
+      Cela dépend du taux annoncé par votre banque. Un taux nominal ignore la composition ;
+      un APY ou un AER l’inclut déjà. Choisissez l’option correspondante au-dessus du bouton
+      et la page convertit pour vous : un APY de 7 % vaut environ 6,79 % en nominal composé
+      mensuellement, donc saisir 7 comme s’il était nominal gonfle le résultat à 10 ans avec
+      200 par mois d’environ 832.
     </dd>
     <dt>Pourquoi les intérêts des dernières années sont-ils tellement plus gros ?</dt>
     <dd>
       Parce que l’assiette sur laquelle ils sont calculés ne cesse de grossir. La première
-      année, 7 % de 10 000 font 700. À la dixième année de l’exemple ci-dessus, le pot approche
-      50 000, donc une année de croissance dépasse 3 000. Le taux n’a jamais changé. L’assiette,
-      si.
+      année de l’exemple ci-dessus, les intérêts sont de 801,42. À la dixième année, le total
+      approche 50 000, donc cette année-là ajoute environ 3 600 d’intérêts. Le taux n’a jamais
+      changé. L’assiette, si.
     </dd>
     <dt>Est-ce que cela inclut l’inflation ou l’impôt ?</dt>
     <dd>
-      Non. Pour raisonner en termes réels, une méthode approximative consiste à utiliser un
-      taux inférieur d’environ 2 à 3 points, qui tient lieu d’inflation. L’impôt dépend du
-      produit et du pays, et aucune page de calculateur ne peut connaître le vôtre.
+      Non. Pour raisonner en termes réels, utilisez un taux réduit de l’inflation que vous
+      attendez : 7 % avec 3 % d’inflation font environ 3,9 % en termes réels. L’impôt dépend
+      du produit et du pays, et aucune page de calculateur ne peut connaître le vôtre.
     </dd>
   </dl>
 
-  <p class="meta">Méthode : formule standard des intérêts composés, composition mensuelle, versements en fin de mois. Page vérifiée le 13 novembre 2026.</p>
+  <p class="meta">Méthode : formule standard des intérêts composés, composition mensuelle, versements en fin de mois. Page vérifiée le 19 décembre 2026.</p>
 
   <script>
     const $ = (id) => document.getElementById(id);
     const out = $('out');
     const money = (n) => n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    let showAllYears = false;
+
+    function fail(ids, msg) {
+      for (const id of ['principal', 'monthly', 'rate', 'years']) $(id).removeAttribute('aria-invalid');
+      for (const id of ids) $(id).setAttribute('aria-invalid', 'true');
+      out.innerHTML = '<p role="alert">' + msg + '</p>';
+    }
+    // Nombre strict : chiffres avec virgule ou point décimal facultatif (7,5
+    // accepté). Ni notation scientifique, ni séparateurs réinterprétés.
+    function parseNum(raw) {
+      const s = String(raw).trim();
+      if (s === '') return null;
+      if (!/^-?\d+([.,]\d+)?$/.test(s)) return NaN;
+      return parseFloat(s.replace(',', '.'));
+    }
 
     function compute() {
-      const P = parseFloat($('principal').value) || 0;
-      const pmt = parseFloat($('monthly').value) || 0;
-      const rate = (parseFloat($('rate').value) || 0) / 100;
-      const years = Math.min(60, Math.max(1, parseInt($('years').value, 10) || 1));
-      const r = rate / 12;
+      const P = parseNum($('principal').value);
+      const pmt = parseNum($('monthly').value);
+      const ratePct = parseNum($('rate').value);
+      const yearsRaw = String($('years').value).trim();
+      const years = /^\d+$/.test(yearsRaw) ? parseInt(yearsRaw, 10) : NaN;
+      if ((P !== null && (isNaN(P) || P < 0)) || (pmt !== null && (isNaN(pmt) || pmt < 0)))
+        return fail(['principal', 'monthly'], 'Le montant de départ et le versement mensuel ne peuvent pas être négatifs. Laissez-les vides ou à 0 si vous n\'en avez pas.');
+      const start = P === null ? 0 : P;
+      const monthly = pmt === null ? 0 : pmt;
+      if (start === 0 && monthly === 0)
+        return fail(['principal', 'monthly'], 'Indiquez un montant de départ, un versement mensuel, ou les deux.');
+      if (start > 1000000000 || monthly > 10000000)
+        return fail(['principal', 'monthly'], 'Ce résultat est trop grand pour être utile. Vérifiez les chiffres saisis.');
+      if (ratePct === null || isNaN(ratePct) || ratePct < 0 || ratePct > 100)
+        return fail(['rate'], 'Indiquez un taux annuel compris entre 0 et 100, par exemple 7.');
+      if (isNaN(years) || years < 1 || years > 60)
+        return fail(['years'], 'Indiquez un nombre entier d\'années, de 1 à 60.');
+      for (const id of ['principal', 'monthly', 'rate', 'years']) $(id).removeAttribute('aria-invalid');
+      const i = $('ratemode').value === 'apy'
+        ? Math.pow(1 + ratePct / 100, 1 / 12) - 1
+        : ratePct / 100 / 12;
+      const at = (n) => start * Math.pow(1 + i, n) + (i === 0 ? monthly * n : monthly * ((Math.pow(1 + i, n) - 1) / i));
+      const total = at(years * 12);
+      if (!isFinite(total) || total > 1e15)
+        return fail(['principal', 'monthly', 'rate', 'years'], 'Ce résultat est trop grand pour être utile. Vérifiez les chiffres saisis.');
+      const paid = start + monthly * years * 12;
       let rows = '';
       for (let y = 1; y <= years; y++) {
-        const n = y * 12;
-        const lump = P * Math.pow(1 + r, n);
-        const deps = r === 0 ? pmt * n : pmt * ((Math.pow(1 + r, n) - 1) / r);
-        const total = lump + deps;
-        const paid = P + pmt * n;
-        rows += '<tr' + (y === years ? ' class="point"' : '') + '><td>Année ' + y + '</td><td class="num">' + money(paid) + '</td><td class="num">' + money(total - paid) + '</td><td class="num">' + money(total) + '</td></tr>';
+        if (years > 20 && !showAllYears && y % 5 !== 0 && y !== years) continue;
+        const t = at(y * 12);
+        const p = start + monthly * y * 12;
+        rows += '<tr' + (y === years ? ' class="point"' : '') + '><td>' + y + '</td><td class="num">' + money(p) + '</td><td class="num">' + money(t - p) + '</td><td class="num">' + money(t) + '</td></tr>';
       }
-      const n = years * 12;
-      const lump = P * Math.pow(1 + r, n);
-      const deps = r === 0 ? pmt * n : pmt * ((Math.pow(1 + r, n) - 1) / r);
-      const total = lump + deps;
-      const paid = P + pmt * n;
+      const toggle = years > 20
+        ? '<p><button class="btn" id="toggle-years" type="button">' + (showAllYears ? 'Afficher une année sur cinq' : 'Afficher chaque année') + '</button></p>'
+        : '';
       out.innerHTML =
-        '<p class="result-figure">' + money(total) + '</p>' +
+        '<p class="result-figure">Au bout de ' + years + (years === 1 ? ' an' : ' ans') + ' : ' + money(total) + '</p>' +
         '<p>Vous avez versé ' + money(paid) + '. Les intérêts ajoutent ' + money(total - paid) + '. Voici le total à la fin de chaque année :</p>' +
-        '<table><thead><tr><th scope="col">Année</th><th scope="col" class="num">Vous avez versé</th><th scope="col" class="num">Intérêts cumulés</th><th scope="col" class="num">Total</th></tr></thead><tbody>' + rows + '</tbody></table>';
+        '<table class="table--text"><thead><tr><th scope="col">Année</th><th scope="col" class="num">Vous avez versé</th><th scope="col" class="num">Intérêts cumulés</th><th scope="col" class="num">Total</th></tr></thead><tbody>' + rows + '</tbody></table>' + toggle;
+      const btn = $('toggle-years');
+      if (btn) btn.addEventListener('click', () => { showAllYears = !showAllYears; compute(); });
     }
 
     $('calc').addEventListener('click', compute);

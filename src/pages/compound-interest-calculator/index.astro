@@ -4,46 +4,54 @@ import Base from '../../layouts/Base.astro';
 
 <Base
   title="Compound interest calculator: what savings and investments grow to"
-  description="Work out what a lump sum and monthly deposits grow to at a given interest rate, year by year, with the contributions and the interest kept separate."
+  description="Work out what a lump sum and monthly deposits grow to at a given nominal or APY/AER rate, year by year, with the contributions and the interest kept separate."
 >
   <h1>Compound interest calculator</h1>
   <p class="lede">
     Money left alone earns interest on its interest. That second part, the interest on
-    interest, is what this page counts. Put in a starting amount, a monthly deposit if you
+    interest, is what adds up. Put in a starting amount, a monthly deposit if you
     make one, a rate and a number of years, and you get the final figure with the growth shown
     year by year.
   </p>
-    <figure class="fig fig--money"><img src="/img/money.webp" alt="Coins on a table with a young plant growing from them" width="1200" height="514" decoding="async"></figure>
-    <nav class="onpage" aria-label="On this page"><p class="onpage-title">On this page</p><ul><li><a href="#the-formula">The formula</a></li><li><a href="#one-example-worked-through">One example, worked through</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></nav>
 
   <div class="sheet">
     <div class="field-grid">
       <div>
         <label for="principal">Starting amount</label>
-        <input type="number" id="principal" inputmode="decimal" min="0" step="any" value="10000" />
+        <input type="text" id="principal" inputmode="decimal" min="0" step="any" value="10000" />
       </div>
       <div>
-        <label for="monthly">Added each month</label>
-        <input type="number" id="monthly" inputmode="decimal" min="0" step="any" value="200" />
+        <label for="monthly">Added each month (at month end)</label>
+        <input type="text" id="monthly" inputmode="decimal" min="0" step="any" value="200" />
       </div>
       <div>
         <label for="rate">Yearly interest rate (%)</label>
-        <input type="number" id="rate" inputmode="decimal" min="0" max="100" step="any" value="7" />
+        <input type="text" id="rate" inputmode="decimal" min="0" max="100" step="any" value="7" />
       </div>
       <div>
         <label for="years">Years</label>
-        <input type="number" id="years" inputmode="numeric" min="1" max="60" step="1" value="10" />
+        <input type="text" id="years" inputmode="numeric" min="1" max="60" step="1" value="10" />
+      </div>
+      <div>
+        <label for="ratemode">This rate is</label>
+        <select id="ratemode">
+          <option value="nominal">Nominal, compounded monthly</option>
+          <option value="apy">APY or AER (already includes compounding)</option>
+        </select>
       </div>
     </div>
     <button class="btn btn--primary" id="calc" type="button">Work out the growth</button>
     <div id="out" aria-live="polite" style="margin-top:1.5rem;"></div>
     <p class="result-note">
-      This is arithmetic, not a forecast and not financial advice. Real investments move up
+      Use any currency; the calculator treats all amounts the same. This is arithmetic, not a forecast and not financial advice. Real investments move up
       and down, charge fees, and get taxed. Savings accounts pay what they pay, and the rate
       changes. Treat the answer as what the numbers would do if the rate held steady, which
       it will not.
     </p>
   </div>
+
+    <figure class="fig fig--money"><img src="/img/money.webp" alt="Coins on a table with a young plant growing from them" width="1200" height="514" decoding="async"><figcaption>Interest on interest is slow at first. Then the base it works on is no longer just what you put in.</figcaption></figure>
+    <nav class="onpage" aria-label="On this page"><p class="onpage-title">On this page</p><ul><li><a href="#the-formula">The formula</a></li><li><a href="#one-example-worked-through">One example, worked through</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ul></nav>
 
   <h2 id="the-formula">The formula</h2>
   <p>
@@ -51,73 +59,117 @@ import Base from '../../layouts/Base.astro';
     rate as a decimal, n the number of times a year interest is added (12 for monthly), and t
     the years. Monthly deposits are the same shape summed up: each deposit compounds for the
     months it sits there, which works out to deposit × [((1 + r/n)<sup>nt</sup> − 1) ÷ (r/n)].
-    This page compounds monthly, the way most savings accounts and investment projections do.
+    This page compounds monthly. Savings accounts usually compound daily or monthly, and the
+    difference is small; some compound only annually, and investment returns are usually quoted
+    per year, so check how yours works.
   </p>
 
   <h2 id="one-example-worked-through">One example, worked through</h2>
   <p>
     Start with 10,000 at 7% a year for 10 years, nothing added: 10,000 × (1 + 0.07/12)<sup>120</sup>
-    = <strong>20,096.61</strong>. The money roughly doubles, and only half of that second
-    10,000 was interest on the original sum in any simple sense. Add 200 a month on top and
+    = <strong>20,096.61</strong>. The money roughly doubles. Plain interest would have added 7,000 (700 a year for ten
+    years); the other 3,097 or so is interest earned on interest. Add 200 a month on top and
     the deposits grow to 34,616.96 by themselves. Together: you put in 34,000 over the decade
-    and end with <strong>54,713.58</strong>, of which 20,713.58 is interest. That gap, the
-    interest being more than half of what you paid in, is the whole point of starting early.
+    and end with <strong>54,713.58</strong>, of which 20,713.58 is interest (the two parts
+    above add to 54,713.57, a penny apart because of rounding). That gap, the interest being
+    more than half of what you paid in, is why starting early matters.
   </p>
 
   <h2 id="questions-people-ask">Questions people ask</h2>
   <dl class="faq">
     <dt>What rate should I put in?</dt>
     <dd>
-      For a savings account, the rate on the account. For long term stock market investing,
-      people often test 5% to 8% a year before inflation, because that brackets the long run
-      historical average in many markets, but it arrives in lumps, never as a steady line.
-      Anyone who promises you a fixed high rate is selling something.
+      For a savings account, use the nominal rate on the account. For investments nobody knows
+      the future rate, so try several, such as 3%, 5% and 7%, to see how much the answer moves.
+      Returns arrive in lumps, never as a steady line, and a promise of a high rate with no
+      risk deserves suspicion.
+    </dd>
+    <dt>Is this the rate on my account?</dt>
+    <dd>
+      It depends which rate your bank quotes. A nominal rate ignores compounding; an APY or
+      AER already includes it. Pick the matching option above the button and the page converts
+      for you: 7% APY is about 6.79% nominal compounded monthly, so entering 7 as if it were
+      nominal makes the 10 year result with 200 a month about 832 too high.
     </dd>
     <dt>Why does the interest in later years get so much bigger?</dt>
     <dd>
-      Because the pot it is calculated on keeps growing. In year one, 7% of 10,000 is 700. By
-      year ten of the example above the pot is near 50,000, so one year of growth is over
-      3,000. The rate never changed. The base did.
+      Because the balance it is calculated on keeps growing. In year one of the example above
+      the interest is 801.42. By year ten the balance is near 50,000, so that one year adds
+      about 3,600 of interest. The rate never changed. The base did.
     </dd>
     <dt>Does this include inflation or tax?</dt>
     <dd>
-      No. To think of it in real terms, a rough method is to use a rate about 2 to 3 points
-      lower, which stands in for inflation. Tax depends on the account and the country, and
+      No. To think in real terms, use a rate lower by the inflation you expect: 7% with 3%
+      inflation is about 3.9% in real terms. Tax depends on the account and the country, and
       no calculator page can know yours.
     </dd>
   </dl>
 
-  <p class="meta">Method: standard compound interest formula, monthly compounding, deposits at month end. The full explanation, with three examples worked by hand, is on our guide page: <a href="/guides/how-compound-interest-works/">how compound interest works</a>. Page last checked 13 November 2026.</p>
+  <p class="meta">Method: standard compound interest formula, monthly compounding, deposits at month end. The full explanation, with three examples worked by hand, is on our guide page: <a href="/guides/how-compound-interest-works/">how compound interest works</a>. Page last checked 19 December 2026.</p>
 
   <script>
     const $ = (id) => document.getElementById(id);
     const out = $('out');
     const money = (n) => n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    let showAllYears = false;
+
+    function fail(ids, msg) {
+      for (const id of ['principal', 'monthly', 'rate', 'years']) $(id).removeAttribute('aria-invalid');
+      for (const id of ids) $(id).setAttribute('aria-invalid', 'true');
+      out.innerHTML = '<p role="alert">' + msg + '</p>';
+    }
+    // Strict number: digits with an optional decimal point. No e-notation,
+    // no thousands separators, nothing silently reinterpreted.
+    function parseNum(raw) {
+      const s = String(raw).trim();
+      if (s === '') return null;
+      if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
+      return parseFloat(s);
+    }
 
     function compute() {
-      const P = parseFloat($('principal').value) || 0;
-      const pmt = parseFloat($('monthly').value) || 0;
-      const rate = (parseFloat($('rate').value) || 0) / 100;
-      const years = Math.min(60, Math.max(1, parseInt($('years').value, 10) || 1));
-      const r = rate / 12;
+      const P = parseNum($('principal').value);
+      const pmt = parseNum($('monthly').value);
+      const ratePct = parseNum($('rate').value);
+      const yearsRaw = String($('years').value).trim();
+      const years = /^\d+$/.test(yearsRaw) ? parseInt(yearsRaw, 10) : NaN;
+      if ((P !== null && (isNaN(P) || P < 0)) || (pmt !== null && (isNaN(pmt) || pmt < 0)))
+        return fail(['principal', 'monthly'], "Starting amount and monthly deposit can't be negative. Leave them blank or at 0 if you have none.");
+      const start = P === null ? 0 : P;
+      const monthly = pmt === null ? 0 : pmt;
+      if (start === 0 && monthly === 0)
+        return fail(['principal', 'monthly'], 'Enter a starting amount, a monthly deposit, or both.');
+      if (start > 1000000000 || monthly > 10000000)
+        return fail(['principal', 'monthly'], 'That result is too large to be meaningful. Check the numbers you entered.');
+      if (ratePct === null || isNaN(ratePct) || ratePct < 0 || ratePct > 100)
+        return fail(['rate'], 'Enter a yearly rate between 0 and 100, for example 7.');
+      if (isNaN(years) || years < 1 || years > 60)
+        return fail(['years'], 'Enter a whole number of years from 1 to 60.');
+      for (const id of ['principal', 'monthly', 'rate', 'years']) $(id).removeAttribute('aria-invalid');
+      const i = $('ratemode').value === 'apy'
+        ? Math.pow(1 + ratePct / 100, 1 / 12) - 1
+        : ratePct / 100 / 12;
+      const at = (n) => start * Math.pow(1 + i, n) + (i === 0 ? monthly * n : monthly * ((Math.pow(1 + i, n) - 1) / i));
+      const total = at(years * 12);
+      if (!isFinite(total) || total > 1e15)
+        return fail(['principal', 'monthly', 'rate', 'years'], 'That result is too large to be meaningful. Check the numbers you entered.');
+      const paid = start + monthly * years * 12;
       let rows = '';
       for (let y = 1; y <= years; y++) {
-        const n = y * 12;
-        const lump = P * Math.pow(1 + r, n);
-        const deps = r === 0 ? pmt * n : pmt * ((Math.pow(1 + r, n) - 1) / r);
-        const total = lump + deps;
-        const paid = P + pmt * n;
-        rows += '<tr' + (y === years ? ' class="point"' : '') + '><td>Year ' + y + '</td><td class="num">' + money(paid) + '</td><td class="num">' + money(total - paid) + '</td><td class="num">' + money(total) + '</td></tr>';
+        if (years > 20 && !showAllYears && y % 5 !== 0 && y !== years) continue;
+        const t = at(y * 12);
+        const p = start + monthly * y * 12;
+        rows += '<tr' + (y === years ? ' class="point"' : '') + '><td>' + y + '</td><td class="num">' + money(p) + '</td><td class="num">' + money(t - p) + '</td><td class="num">' + money(t) + '</td></tr>';
       }
-      const n = years * 12;
-      const lump = P * Math.pow(1 + r, n);
-      const deps = r === 0 ? pmt * n : pmt * ((Math.pow(1 + r, n) - 1) / r);
-      const total = lump + deps;
-      const paid = P + pmt * n;
+      const toggle = years > 20
+        ? '<p><button class="btn" id="toggle-years" type="button">' + (showAllYears ? 'Show every fifth year' : 'Show every year') + '</button></p>'
+        : '';
       out.innerHTML =
-        '<p class="result-figure">' + money(total) + '</p>' +
-        '<p>You put in ' + money(paid) + '. The interest adds ' + money(total - paid) + '. Here is the pot at the end of each year:</p>' +
-        '<table><thead><tr><th scope="col">Year</th><th scope="col" class="num">You put in</th><th scope="col" class="num">Interest so far</th><th scope="col" class="num">Pot</th></tr></thead><tbody>' + rows + '</tbody></table>';
+        '<p class="result-figure">After ' + years + (years === 1 ? ' year' : ' years') + ': ' + money(total) + '</p>' +
+        '<p>You put in ' + money(paid) + '. The interest adds ' + money(total - paid) + '. Here is the balance at the end of each year:</p>' +
+        '<table class="table--text"><thead><tr><th scope="col">Year</th><th scope="col" class="num">You put in</th><th scope="col" class="num">Interest so far</th><th scope="col" class="num">Balance</th></tr></thead><tbody>' + rows + '</tbody></table>' + toggle;
+      const btn = $('toggle-years');
+      if (btn) btn.addEventListener('click', () => { showAllYears = !showAllYears; compute(); });
     }
 
     $('calc').addEventListener('click', compute);
